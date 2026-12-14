@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T23:13:29.284Z",
+  "updatedAt": "2026-12-14T23:24:56.982Z",
   "storeConfig": {
     "storeName": "vaping.banjarmasin",
     "storeTagline": "Katalog Liquid, Device, Pod & Order Langsung WhatsApp",
@@ -9,7 +9,7 @@
     "storeGpsUrl": "",
     "openTime": "10:00",
     "closeTime": "23:00",
-    "storeOpenMode": "auto",
+    "storeOpenMode": "open",
     "closedMessage": "Maaf bro, vaping.banjarmasin sedang tutup. Silakan order kembali saat jam buka store.",
     "qrisMerchant": "Toko Sembako AL-HAJJ",
     "qrisPayload": "00020101021126570011ID.DANA.WWW011893600915303703896002090370389600303UMI51440014ID.CO.QRIS.WWW0215ID10266402484010303UMI5204549953033605802ID5920Toko Sembako AL-HAJJ6006Banjar6105706536304F0E1",
