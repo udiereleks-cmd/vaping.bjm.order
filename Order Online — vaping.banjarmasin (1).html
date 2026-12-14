@@ -1,0 +1,3817 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="pastel-rose">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e11d74" />
+  <title>Order Online — vaping.banjarmasin</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Nunito & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- QRCode Generator Library untuk QRIS Dinamis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --font-sans: 'Nunito', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg-app: #f6f5fc;
+      --bg-app-gradient: radial-gradient(circle at 8% 4%, rgba(251, 207, 232, 0.48), transparent 40%),
+                         radial-gradient(circle at 92% 10%, rgba(186, 230, 253, 0.48), transparent 42%),
+                         #f6f5fc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f3f1fa;
+      --bg-input: #ffffff;
+      --text-primary: #18181b;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #e11d74;
+      --accent-secondary: #7c3aed;
+      --accent-soft: rgba(225, 29, 116, 0.12);
+      --border-subtle: rgba(24, 24, 27, 0.08);
+      --border-strong: rgba(225, 29, 116, 0.34);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      background-image: var(--bg-app-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      padding-bottom: 92px;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .font-mono-code { font-family: var(--font-mono); }
+    .app-card {
+      background-color: var(--bg-surface);
+      border-radius: 1.2rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 24px -6px rgba(99, 102, 241, 0.11), 0 2px 6px rgba(24, 24, 27, 0.04);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .app-elevated {
+      background-color: var(--bg-elevated);
+      border-radius: 0.95rem;
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .app-input {
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border-radius: 0.85rem;
+      border: 1px solid var(--border-subtle);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .app-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #ffffff;
+      border-radius: 0.85rem;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-accent:active { transform: scale(0.98); opacity: 0.92; }
+    .text-accent { color: var(--accent); }
+    .bg-accent-soft { background-color: var(--accent-soft); }
+
+    /* ANIMASI GAMBAR PRODUK MEMBESAR SAAT TERSENTUH / HOVER */
+    .product-photo-wrapper {
+      overflow: hidden;
+      position: relative;
+      background-color: #ffffff;
+    }
+    .product-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      transform-origin: center center;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      will-change: transform;
+    }
+    .product-photo-clickable:hover .product-photo,
+    .product-photo-clickable:active .product-photo,
+    .product-photo-clickable.is-touched .product-photo,
+    .product-card-interactive:hover .product-photo,
+    .product-card-interactive:active .product-photo,
+    .product-card-interactive.is-touched .product-photo {
+      transform: scale(1.13);
+    }
+    .product-card-interactive {
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.2s ease;
+    }
+    .product-card-interactive:hover,
+    .product-card-interactive:active,
+    .product-card-interactive.is-touched {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 24px -8px rgba(225, 29, 116, 0.24);
+    }
+
+    /* SLIDER PRODUK TERLARIS BERGERAK HALUS */
+    .bestseller-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .bestseller-track::-webkit-scrollbar {
+      display: none;
+    }
+    .bestseller-slide {
+      scroll-snap-align: start;
+      flex: 0 0 82%;
+    }
+    @media (min-width: 480px) {
+      .bestseller-slide {
+        flex: 0 0 48%;
+      }
+    }
+    @media (min-width: 768px) {
+      .bestseller-slide {
+        flex: 0 0 32.5%;
+      }
+    }
+
+    /* ANIMASI EQUALIZER & DENYUT TOMBOL MP3 PROMOSI */
+    @keyframes eqBarBounce {
+      0%, 100% { transform: scaleY(0.32); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      width: 3px;
+      height: 13px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      transform-origin: bottom;
+      animation: eqBarBounce 0.75s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.36s; }
+    .eq-paused .eq-bar {
+      animation: none;
+      transform: scaleY(0.42);
+    }
+    @keyframes promoPulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 116, 0.55); }
+      70% { box-shadow: 0 0 0 11px rgba(225, 29, 116, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 116, 0); }
+    }
+    .promo-mp3-playing {
+      animation: promoPulseRing 1.8s infinite;
+    }
+
+    @keyframes popSlideDown {
+      0% { opacity: 0; transform: translate(-50%, -16px) scale(0.96); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .floating-top-pill {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      animation: popSlideDown 0.22s ease-out;
+    }
+    .thin-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.25); border-radius: 999px; }
+    #dynamicQrisQrBox img, #dynamicQrisQrBox canvas {
+      margin: 0 auto;
+      border-radius: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUDIO ELEMENT MP3 PROMOSI -->
+  <audio id="promoAudioPlayer" preload="none" loop crossorigin="anonymous">
+    <source src="https://udiereleks-cmd.github.io/vaping.bjm/promo.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- HEADER VAPE STORE -->
+  <header class="sticky top-0 z-40 bg-[var(--bg-surface)]/95 backdrop-blur border-b border-[var(--border-subtle)] px-3 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 flex-1 min-w-0">
+        <div id="storeLogoWrap" class="w-10 h-10 rounded-2xl btn-accent flex items-center justify-center font-black text-lg shrink-0 overflow-hidden">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+            <path d="M4 9.5L6.2 4.5h11.6L20 9.5v9.2a1.3 1.3 0 0 1-1.3 1.3H5.3A1.3 1.3 0 0 1 4 18.7V9.5z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path>
+            <path d="M4 9.5h16M9.5 14h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h1 id="storeNameHeading" class="text-[15px] sm:text-base font-black leading-tight break-words sm:truncate">vaping.banjarmasin</h1>
+          <p id="storeSubHeading" class="text-[11px] font-semibold text-[var(--text-secondary)] truncate">Katalog Liquid, Device, Pod &amp; Order Langsung WhatsApp</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span id="storeOpenStatusBadge" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700">🟢 Open (10:00–23:00)</span>
+        <button type="button" id="githubSyncStatusBadge" onclick="openAdminGate(event)" class="hidden md:inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700 cursor-pointer">Katalog Siap</button>
+        <button id="adminLockBtn" type="button" onclick="openAdminGate(event)" aria-label="Pengaturan Admin Store" class="w-9 h-9 rounded-xl app-elevated flex items-center justify-center text-sm font-extrabold cursor-pointer relative z-50 shrink-0" title="Pengaturan Admin & Produk GitHub (Terkunci PIN)">🔒</button>
+      </div>
+    </div>
+
+    <!-- NAVIGASI TAB MOBILE -->
+    <div class="max-w-7xl mx-auto mt-2 grid grid-cols-2 gap-2 lg:hidden">
+      <button type="button" id="mobileTabBtnLeft" onclick="switchMobileSplitTab('products')" class="py-2 px-3 rounded-xl btn-accent text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer">
+        <span>💨</span><span>1. Katalog Vape</span>
+      </button>
+      <button type="button" id="mobileTabBtnRight" onclick="switchMobileSplitTab('payment')" class="py-2 px-3 rounded-xl app-elevated text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer">
+        <span>💬</span><span>2. Checkout WA</span>
+        <span id="mobileTabCartBadge" class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-mono-code">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MESSAGE BOX / TOAST NON-BLOCKING -->
+  <div id="toastBanner" style="position: fixed; top: 14px; right: 12px; z-index: 9999; max-width: min(360px, calc(100vw - 24px));" class="app-card p-3 border-2 border-[var(--border-strong)] shadow-xl hidden">
+    <div class="flex items-start justify-between gap-2">
+      <div class="min-w-0">
+        <div id="toastTitle" class="text-[11px] font-black text-emerald-600">✅ Info</div>
+        <div id="toastMessage" class="text-xs font-bold mt-0.5 leading-snug break-words">-</div>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-xs font-extrabold text-[var(--text-muted)] px-1 cursor-pointer">✕</button>
+    </div>
+  </div>
+
+  <!-- FLOATING BANNER NAMA PRODUK DI ATAS LAYAR SAAT KLIK GAMBAR -->
+  <div id="floatingProductBanner" class="hidden floating-top-pill btn-accent px-4 py-2.5 rounded-full shadow-2xl border border-white/30 flex items-center gap-2 text-xs sm:text-sm font-black">
+    <span>💨</span>
+    <span id="floatingProductText" class="truncate">Gear vape masuk keranjang</span>
+  </div>
+
+  <!-- MODAL NOTA PESANAN VAPER -->
+  <div id="customerReceiptModal" style="position: fixed; inset: 0; z-index: 9998; background: rgba(15,23,42,0.62);" class="hidden items-center justify-center p-3 overflow-y-auto">
+    <div class="app-card w-full max-w-md p-4 space-y-3 text-xs my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
+        <div>
+          <h2 id="receiptModalStoreHeading" class="text-sm font-black">🧾 Nota Order — vaping.banjarmasin</h2>
+          <p id="receiptModalMeta" class="text-[11px] text-[var(--text-secondary)] font-mono-code">-</p>
+        </div>
+        <button type="button" onclick="closeCustomerReceiptModal()" class="text-sm font-extrabold px-2 cursor-pointer">✕</button>
+      </div>
+
+      <div id="receiptPaperContent" class="app-elevated p-3.5 space-y-2.5 rounded-2xl border border-[var(--border-strong)]"></div>
+
+      <!-- TOMBOL KIRIM NOTA PESANAN LANGSUNG KE WA ADMIN -->
+      <a id="receiptModalWaBtn" href="#" target="_blank" rel="noopener noreferrer"
+        class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 text-white font-black shadow-md flex items-center justify-center gap-1.5 text-xs">
+        <span>💬</span><span>Kirim Pesanan ke WhatsApp Admin</span>
+      </a>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="downloadCustomerReceiptTxt()" class="py-2.5 px-3 rounded-xl app-elevated font-extrabold border border-[var(--border-subtle)] cursor-pointer flex items-center justify-center gap-1.5">
+          <span>💾</span><span>Simpan Nota (.TXT)</span>
+        </button>
+        <button type="button" onclick="printCustomerReceipt()" class="py-2.5 px-3 rounded-xl btn-accent font-extrabold cursor-pointer flex items-center justify-center gap-1.5">
+          <span>🖨️</span><span>Cetak / Simpan PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PIN ADMIN VAPING.BANJARMASIN -->
+  <div id="adminPinModal" style="position: fixed; inset: 0px; z-index: 9998; background: rgba(15, 23, 42, 0.58); display: none;" class="items-center justify-center p-3 hidden">
+    <div class="app-card w-full max-w-xs p-4 space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-black">🔐 Verifikasi Admin Store</h2>
+        <button type="button" onclick="closeAdminPinModal()" class="text-sm font-extrabold px-2 cursor-pointer">✕</button>
+      </div>
+      <p class="text-[11px] text-[var(--text-secondary)] m-0 leading-relaxed">
+        Pengaturan Manajemen Produk, Simpan Otomatis ke GitHub, Logo, Alamat, No. WhatsApp Admin, Jam Buka/Tutup Store &amp; QRIS Dinamis hanya dapat diubah oleh Admin.
+      </p>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-2.5">
+        <input id="adminPinInput" type="password" inputmode="numeric" required placeholder="Masukkan PIN Admin (Default: 1234)" class="w-full app-input px-3 py-2.5 text-center text-sm font-mono-code font-black tracking-widest" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeAdminPinModal()" class="px-3 py-2 rounded-xl app-elevated font-extrabold cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl btn-accent font-extrabold cursor-pointer">Buka Pengaturan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIGURASI ADMIN (MANAJEMEN PRODUK + AUTO-SAVE GITHUB + PENGATURAN STORE) -->
+  <div id="configModal" style="position: fixed; inset: 0px; z-index: 9998; background: rgba(15, 23, 42, 0.58);" class="items-center justify-center p-3 overflow-y-auto hidden">
+    <div class="app-card w-full max-w-2xl p-4 space-y-3 text-xs my-auto max-h-[92vh] overflow-y-auto thin-scroll">
+      <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
+        <div>
+          <h2 class="text-sm font-black">⚙️ Pengaturan Admin &amp; Produk GitHub</h2>
+          <p class="text-[11px] text-emerald-700 font-bold m-0">🐙 Produk pasif (tanpa stok, khusus harga) &amp; otomatis tersimpan ke GitHub!</p>
+        </div>
+        <button type="button" onclick="closeConfigDrawer()" class="text-sm font-extrabold px-2 cursor-pointer">✕</button>
+      </div>
+
+      <!-- TAB NAVIGASI DI DALAM PENGATURAN ADMIN -->
+      <div class="grid grid-cols-2 gap-2 p-1.5 app-elevated rounded-2xl">
+        <button type="button" id="adminTabBtnProducts" onclick="switchAdminModalTab('products')" class="py-2 px-3 rounded-xl btn-accent text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>📦</span><span>Tambah Produk &amp; Auto-GitHub</span>
+        </button>
+        <button type="button" id="adminTabBtnStore" onclick="switchAdminModalTab('store')" class="py-2 px-3 rounded-xl bg-[var(--bg-surface)] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>🏪</span><span>Pengaturan Store, WA &amp; GitHub</span>
+        </button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB ADMIN A: MANAJEMEN PRODUK PASIF (TANPA STOK, HANYA HARGA)       -->
+      <!-- =================================================================== -->
+      <div id="adminTabPanelProducts" class="space-y-3">
+        <!-- STATUS SINKRONISASI GITHUB OTOMATIS -->
+        <div class="app-elevated p-3 space-y-2 border-2 border-[var(--border-strong)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-black text-accent text-xs">🐙 Penyimpanan Otomatis ke GitHub &amp; Impor/Ekspor</div>
+              <p id="githubAutoSaveStatusText" class="text-[10px] text-[var(--text-secondary)] m-0">Atur Token GitHub di tab "Pengaturan Store, WA &amp; GitHub" agar produk otomatis ter-push ke repositori.</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="adminProductTotalBadge" class="px-2.5 py-0.5 rounded-full btn-accent font-mono-code font-black text-[10px]">0 Produk</span>
+              <button type="button" id="manualPushGithubBtn" onclick="pushFullAppToGithub(true)" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-black cursor-pointer">
+                🚀 Push GitHub Sekarang
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button type="button" onclick="exportProductsJson()" class="px-2.5 py-2 rounded-xl bg-emerald-600 text-white text-[11px] font-black cursor-pointer flex items-center justify-center gap-1 shadow-sm">
+              <span>📤</span><span>Ekspor JSON</span>
+            </button>
+            <button type="button" onclick="exportProductsCsv()" class="px-2.5 py-2 rounded-xl bg-sky-600 text-white text-[11px] font-black cursor-pointer flex items-center justify-center gap-1 shadow-sm">
+              <span>📊</span><span>Ekspor CSV</span>
+            </button>
+            <label class="px-2.5 py-2 rounded-xl btn-accent text-[11px] font-black cursor-pointer flex items-center justify-center gap-1 shadow-sm text-center">
+              <span>📥</span><span>Impor JSON/CSV</span>
+              <input id="importProductsFileInput" type="file" accept=".json,.csv,application/json,text/csv" onchange="handleImportProductsFile(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="downloadSampleCsvTemplate()" class="px-2.5 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px] font-extrabold cursor-pointer flex items-center justify-center gap-1">
+              <span>📄</span><span>Template CSV</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-0.5 text-[10px] text-[var(--text-secondary)]">
+            <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
+              <input id="importReplaceModeChk" type="checkbox" class="accent-[var(--accent)] cursor-pointer" />
+              <span>Ganti semua produk lama saat impor (jika tidak dicentang, produk akan digabung/diperbarui)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- FORM TAMBAH / EDIT PRODUK (TANPA STOK, HANYA HARGA) -->
+        <div class="app-elevated p-3 space-y-2.5 border border-[var(--border-subtle)]">
+          <div class="flex items-center justify-between gap-2">
+            <div id="adminProdFormTitle" class="font-black text-accent text-xs">➕ Tambah Produk Baru (Otomatis Tersimpan ke GitHub)</div>
+            <button type="button" id="adminProdCancelEditBtn" onclick="resetAdminProductForm()" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-700 text-[10px] font-black cursor-pointer">
+              ✕ Batal Edit
+            </button>
+          </div>
+
+          <input type="hidden" id="adminProdEditId" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold mb-1">Nama Produk (Liquid / Device / Pod) *</label>
+              <input id="adminProdName" type="text" placeholder="Contoh: Oat Drips V1 60ml 3mg" class="w-full app-input px-3 py-2 font-bold" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Kategori *</label>
+              <input id="adminProdCategory" type="text" list="adminCategorySuggestions" placeholder="Freebase / Saltnic / Pod / Coil" class="w-full app-input px-3 py-2 font-bold" />
+              <datalist id="adminCategorySuggestions">
+                <option value="Freebase"></option>
+                <option value="Saltnic"></option>
+                <option value="Pods Friendly"></option>
+                <option value="Device & Mod"></option>
+                <option value="Pod System"></option>
+                <option value="Cartridge & Coil"></option>
+                <option value="Kapas & Baterai"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold mb-1">Harga Produk (Rp) *</label>
+              <input id="adminProdPrice" type="number" min="0" step="500" placeholder="135000" class="w-full app-input px-3 py-2 font-mono-code font-bold" />
+            </div>
+            <div class="flex items-end">
+              <label class="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] cursor-pointer font-extrabold">
+                <input id="adminProdBestSeller" type="checkbox" class="w-4 h-4 accent-[var(--accent)] cursor-pointer" />
+                <span>🔥 Tampilkan di Slider Produk Terlaris</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+            <div>
+              <label class="block font-bold mb-1">URL Gambar Produk (Opsional)</label>
+              <input id="adminProdImageUrl" type="url" oninput="previewAdminProductImageUrl()" placeholder="https://..." class="w-full app-input px-3 py-2 font-mono-code text-[11px]" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Atau Unggah Foto Produk</label>
+              <input id="adminProdImageFile" type="file" accept="image/*" onchange="handleAdminProductPhotoUpload(event)" class="w-full text-[11px]" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <img id="adminProdPhotoPreview" src="https://placehold.co/120x90/f3f1fa/4b5563?text=Foto" alt="Preview" class="w-14 h-11 object-cover rounded-xl border border-[var(--border-subtle)] bg-white" />
+              <span class="text-[10px] text-[var(--text-secondary)]">Produk otomatis tersimpan ke perangkat &amp; repositori GitHub.</span>
+            </div>
+            <button type="button" id="adminSaveProdBtn" onclick="saveAdminProductForm()" class="px-4 py-2.5 rounded-xl btn-accent font-black cursor-pointer shrink-0 shadow-sm">
+              💾 Simpan &amp; Push GitHub
+            </button>
+          </div>
+        </div>
+
+        <!-- DAFTAR PRODUK & PENCARIAN ADMIN -->
+        <div class="app-elevated p-3 space-y-2 border border-[var(--border-subtle)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-black text-accent text-xs">📋 Daftar Katalog Produk (Pasif / Tanpa Stok)</div>
+            <div class="flex items-center gap-1.5">
+              <input id="adminProdSearchInput" type="search" oninput="renderAdminProductsManager()" placeholder="Cari produk..." class="app-input px-2.5 py-1 text-[11px] w-36 sm:w-44" />
+              <button type="button" onclick="deleteAllProductsConfirm()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-black cursor-pointer">
+                🗑️ Hapus Semua
+              </button>
+            </div>
+          </div>
+          <div id="adminProductsList" class="max-h-72 overflow-y-auto thin-scroll space-y-1.5 pr-0.5"></div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB ADMIN B: PENGATURAN GITHUB, WA ADMIN, QRIS & TEMA               -->
+      <!-- =================================================================== -->
+      <div id="adminTabPanelStore" class="hidden space-y-2.5">
+        <!-- 1. KONEKSI AUTO-SAVE KE REPOSITORI GITHUB -->
+        <div class="app-elevated p-3 space-y-2 border-2 border-[var(--border-strong)]">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-black text-accent">1. Simpan Otomatis ke GitHub (Auto-Commit Produk &amp; Setting)</div>
+            <button type="button" onclick="pushFullAppToGithub(true)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-black cursor-pointer">
+              🚀 Tes &amp; Push GitHub
+            </button>
+          </div>
+          <p class="text-[10px] text-[var(--text-secondary)] m-0 leading-relaxed">
+            Isi data repositori GitHub Anda agar setiap penambahan/edit produk langsung ter-update otomatis ke halaman web online Anda tanpa upload manual.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold mb-1">Username / Organisasi GitHub *</label>
+              <input id="cfgGhOwner" type="text" placeholder="udiereleks-cmd" class="w-full app-input px-3 py-2 font-mono-code font-bold" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Nama Repositori GitHub *</label>
+              <input id="cfgGhRepo" type="text" placeholder="vaping.bjm" class="w-full app-input px-3 py-2 font-mono-code font-bold" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold mb-1">Branch (Default: main)</label>
+              <input id="cfgGhBranch" type="text" placeholder="main" class="w-full app-input px-3 py-2 font-mono-code" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Path File HTML di Repo *</label>
+              <input id="cfgGhPath" type="text" placeholder="index.html" class="w-full app-input px-3 py-2 font-mono-code" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">GitHub Personal Access Token (PAT - scope: repo / contents) *</label>
+            <input id="cfgGhToken" type="password" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx atau github_pat_xxxx" class="w-full app-input px-3 py-2 font-mono-code" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div>
+              <label class="block font-bold mb-1">PIN Admin Halaman Ini</label>
+              <input id="cfgAdminPin" type="text" inputmode="numeric" placeholder="1234" class="w-full app-input px-3 py-2 font-mono-code font-bold" />
+            </div>
+            <div class="flex items-end gap-1.5">
+              <button type="button" onclick="copySyncedHtmlCodeToClipboard()" class="w-full px-2.5 py-2 rounded-xl bg-violet-600 text-white text-[11px] font-black cursor-pointer">
+                ⚡ Salin HTML Cadangan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. LOKASI GPS STORE, ALAMAT & KONTAK WHATSAPP ADMIN -->
+        <div class="app-elevated p-3 space-y-2 border border-[var(--border-strong)]">
+          <div class="font-black text-accent">2. Nama Store, Alamat &amp; No. WhatsApp Admin (Tujuan Pesanan WA)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold mb-1">Nama Vape Store</label>
+              <input id="cfgStoreName" type="text" placeholder="vaping.banjarmasin" class="w-full app-input px-3 py-2 font-bold" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">No. WhatsApp Admin (628...) *</label>
+              <input id="cfgStoreWa" type="tel" placeholder="6281234567890" class="w-full app-input px-3 py-2 font-mono-code font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Alamat Lengkap Vape Store</label>
+            <input id="cfgStoreAddr" type="text" placeholder="Jl. A. Yani / Banjarmasin Selatan, Kota Banjarmasin" class="w-full app-input px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Catatan / Promo Vape Store (Tampil di Vaper)</label>
+            <textarea id="cfgStoreNote" rows="2" placeholder="Khusus 18+! Ready Freebase, Saltnic, Pod &amp; Coil. COD area Banjarmasin!" class="w-full app-input px-3 py-2"></textarea>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Link Google Maps / Koordinat GPS Store</label>
+            <div class="flex gap-1.5">
+              <input id="cfgStoreGps" type="text" placeholder="https://maps.google.com/?q=-3.3194,114.5908" class="flex-1 app-input px-3 py-2 font-mono-code" />
+              <button type="button" onclick="captureStoreGpsLocation()" class="px-3 py-2 rounded-xl btn-accent font-extrabold shrink-0 cursor-pointer">📍 GPS Store</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. LOGO STORE & BACKGROUND HALAMAN -->
+        <div class="app-elevated p-3 space-y-2.5 border border-[var(--border-strong)]">
+          <div class="font-black text-accent">3. Logo Store &amp; Background Halaman</div>
+          <div>
+            <label class="block font-bold mb-1">Unggah Logo vaping.banjarmasin</label>
+            <div class="flex items-center gap-2.5">
+              <div id="cfgLogoPreviewBox" class="w-12 h-12 rounded-2xl app-card flex items-center justify-center text-lg overflow-hidden shrink-0 border border-[var(--border-subtle)]">💨</div>
+              <div class="flex-1 space-y-1">
+                <input id="cfgLogoFile" type="file" accept="image/*" onchange="handleLogoUpload(event)" class="w-full text-[11px]" />
+                <button type="button" onclick="resetAdminLogo()" class="text-[11px] font-extrabold text-rose-600 cursor-pointer">Reset Logo Default</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 pt-1">
+            <label class="block font-bold">Pilih Background &amp; Warna Tabel/Kolom Instan</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button type="button" onclick="applyPresetBackground('pastel-rose')" class="p-2 rounded-xl border border-[var(--border-subtle)] bg-pink-50 text-left flex items-center gap-2 cursor-pointer">
+                <span class="w-5 h-5 rounded-lg shrink-0" style="background: linear-gradient(135deg, #fbcfe8, #bae6fd);"></span>
+                <span class="text-[11px] font-extrabold text-slate-800">Pastel Rose</span>
+              </button>
+              <button type="button" onclick="applyPresetBackground('mint-fresh')" class="p-2 rounded-xl border border-[var(--border-subtle)] bg-emerald-50 text-left flex items-center gap-2 cursor-pointer">
+                <span class="w-5 h-5 rounded-lg shrink-0" style="background: linear-gradient(135deg, #a7f3d0, #bae6fd);"></span>
+                <span class="text-[11px] font-extrabold text-slate-800">Mint Segar</span>
+              </button>
+              <button type="button" onclick="applyPresetBackground('warm-cream')" class="p-2 rounded-xl border border-[var(--border-subtle)] bg-amber-50 text-left flex items-center gap-2 cursor-pointer">
+                <span class="w-5 h-5 rounded-lg shrink-0" style="background: linear-gradient(135deg, #fde68a, #fed7aa);"></span>
+                <span class="text-[11px] font-extrabold text-slate-800">Krim Hangat</span>
+              </button>
+              <button type="button" onclick="applyPresetBackground('sky-breeze')" class="p-2 rounded-xl border border-[var(--border-subtle)] bg-sky-50 text-left flex items-center gap-2 cursor-pointer">
+                <span class="w-5 h-5 rounded-lg shrink-0" style="background: linear-gradient(135deg, #bae6fd, #ddd6fe);"></span>
+                <span class="text-[11px] font-extrabold text-slate-800">Biru Langit</span>
+              </button>
+              <button type="button" onclick="applyPresetBackground('lavender-mist')" class="p-2 rounded-xl border border-[var(--border-subtle)] bg-purple-50 text-left flex items-center gap-2 cursor-pointer">
+                <span class="w-5 h-5 rounded-lg shrink-0" style="background: linear-gradient(135deg, #e9d5ff, #fbcfe8);"></span>
+                <span class="text-[11px] font-extrabold text-slate-800">Lavender</span>
+              </button>
+              <button type="button" onclick="applyPresetBackground('midnight-slate')" class="p-2 rounded-xl border border-[var(--border-subtle)] bg-slate-900 text-left flex items-center gap-2 cursor-pointer">
+                <span class="w-5 h-5 rounded-lg shrink-0" style="background: linear-gradient(135deg, #1e293b, #4c1d95);"></span>
+                <span class="text-[11px] font-extrabold text-white">Dark Cloud</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <label class="block font-bold mb-1">Atau Unggah Gambar Background Sendiri</label>
+            <input id="cfgBgFile" type="file" accept="image/*" onchange="handleBgUpload(event)" class="w-full text-[11px]" />
+            <div id="cfgBgPreviewWrap" class="hidden pt-1.5 flex items-center gap-2">
+              <img id="cfgBgPreviewImg" src="" alt="Preview Background" class="w-20 h-12 object-cover rounded-lg border border-[var(--border-subtle)]" />
+              <button type="button" onclick="clearCustomBgImage()" class="text-[11px] font-extrabold text-rose-600 cursor-pointer">Hapus Gambar BG</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. JAM BUKA & TUTUP VAPE STORE -->
+        <div class="app-elevated p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-black text-accent">4. Jam Buka &amp; Tutup Vape Store</div>
+            <span id="adminLiveHoursPreview" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-700">Open • 10:00–23:00</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold mb-1">Jam Buka Store</label>
+              <input id="cfgOpenTime" type="time" onchange="updateAdminHoursPreview()" class="w-full app-input px-3 py-2 font-mono-code font-bold" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Jam Tutup Store</label>
+              <input id="cfgCloseTime" type="time" onchange="updateAdminHoursPreview()" class="w-full app-input px-3 py-2 font-mono-code font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Mode Status Store</label>
+            <select id="cfgStoreOpenMode" onchange="updateAdminHoursPreview()" class="w-full app-input px-3 py-2 font-bold">
+              <option value="auto">Otomatis sesuai Jam Buka &amp; Tutup Store</option>
+              <option value="open">Paksa Buka (Abaikan Jam Tutup)</option>
+              <option value="closed">Paksa Close Sementara</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Pesan Saat Store Tutup</label>
+            <input id="cfgClosedMessage" type="text" placeholder="Maaf bro, vaping.banjarmasin sedang tutup. Silakan order kembali saat jam buka store." class="w-full app-input px-3 py-2" />
+          </div>
+        </div>
+
+        <!-- 5. PENGATURAN QRIS DINAMIS -->
+        <div class="app-elevated p-3 space-y-2">
+          <div class="font-black text-accent">5. Pembayaran QRIS Dinamis</div>
+          <div>
+            <label class="block font-bold mb-1">Nama Merchant QRIS</label>
+            <input id="cfgQrisName" type="text" placeholder="VAPING BANJARMASIN" class="w-full app-input px-3 py-2 font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Payload / Raw String QRIS Statis (EMVCo 000201...)</label>
+            <textarea id="cfgQrisPayload" rows="2" placeholder="00020101021126...53033605802ID59...6304XXXX" class="w-full app-input px-3 py-2 font-mono-code text-[11px]"></textarea>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Atau Unggah Gambar Barcode QRIS Cadangan (Opsional)</label>
+            <input id="cfgQrisFile" type="file" accept="image/*" onchange="handleQrisUpload(event)" class="w-full text-[11px]" />
+          </div>
+          <div id="cfgQrisPreviewWrap" class="hidden pt-1">
+            <img id="cfgQrisPreviewImg" src="" alt="Preview QRIS" class="w-36 h-36 object-contain rounded-xl border border-[var(--border-subtle)] bg-white p-1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-1 border-t border-[var(--border-subtle)]">
+        <button type="button" onclick="closeConfigDrawer()" class="px-3.5 py-2 rounded-xl app-elevated font-extrabold cursor-pointer">Tutup</button>
+        <button id="saveAdminConfigBtn" type="button" onclick="saveAdminStoreConfig()" class="px-4 py-2 rounded-xl btn-accent font-extrabold cursor-pointer">💾 Simpan Pengaturan &amp; Push GitHub</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-3.5 pt-4 space-y-3">
+
+    <!-- BANNER STORE SEDANG TUTUP -->
+    <section id="storeClosedBanner" class="hidden app-card p-3.5 border-2 border-rose-500/45 bg-rose-500/10">
+      <div class="flex items-start gap-2.5">
+        <span class="text-xl leading-none mt-0.5">🔒</span>
+        <div class="min-w-0">
+          <div id="storeClosedTitle" class="text-xs sm:text-sm font-black text-rose-700">vaping.banjarmasin Sedang Tutup • Katalog Tersegel</div>
+          <p id="storeClosedDesc" class="text-xs font-bold text-[var(--text-primary)] leading-snug m-0 mt-0.5">
+            Maaf bro, vaping.banjarmasin sedang tutup. Silakan order kembali saat jam buka store.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID 2 KOLOM BERSEBELAHAN -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- TAB KIRI: PRODUK TERLARIS (SLIDER BERGERAK) & KATALOG LIQUID, DEVICE, POD & COIL -->
+      <div id="leftTabProducts" class="lg:col-span-7 space-y-4 lg:block">
+
+        <!-- SECTION PRODUK TERLARIS DENGAN SLIDER GAMBAR BERGERAK OTOMATIS -->
+        <section id="bestSellerSection" class="hidden app-card p-4 space-y-2.5 border-2 border-[var(--border-strong)] relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md btn-accent text-[10px] font-black uppercase tracking-wide">🔥 Best Seller</span>
+                <h2 class="text-sm sm:text-base font-black truncate">Produk Terlaris Minggu Ini</h2>
+              </div>
+              <p class="text-[11px] font-semibold text-[var(--text-secondary)] mt-0.5 truncate">Geser atau ketuk foto produk terlaris untuk langsung order ke WA</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="slideBestSellers(-1)" aria-label="Slide Sebelumnya" class="w-8 h-8 rounded-xl app-elevated font-black text-xs flex items-center justify-center cursor-pointer border border-[var(--border-subtle)] hover:border-[var(--accent)]">
+                ◀
+              </button>
+              <button type="button" onclick="slideBestSellers(1)" aria-label="Slide Berikutnya" class="w-8 h-8 rounded-xl btn-accent font-black text-xs flex items-center justify-center cursor-pointer shadow-sm">
+                ▶
+              </button>
+            </div>
+          </div>
+
+          <div id="bestSellerTrack" class="bestseller-track gap-2.5 pb-1"></div>
+
+          <div id="bestSellerDots" class="flex items-center justify-center gap-1.5 pt-0.5"></div>
+        </section>
+
+        <!-- KATALOG UTAMA (PASIF TANPA STOK, HANYA HARGA) -->
+        <section class="app-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-accent-soft text-accent text-[10px] font-black uppercase">Katalog Store</span>
+                <h2 class="text-base font-black">💨 Katalog Liquid, Device &amp; Pod</h2>
+              </div>
+              <p id="catalogSubtitleText" class="text-[11px] font-semibold text-[var(--text-secondary)] mt-0.5">Ketuk foto liquid/device untuk masuk keranjang &amp; order ke WhatsApp Admin</p>
+            </div>
+          </div>
+
+          <input id="searchInput" type="search" oninput="renderCatalog()" placeholder="Cari liquid freebase, saltnic, pod, cartridge, coil, kapas..." class="w-full app-input px-3.5 py-2.5 text-sm font-medium" />
+          <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+
+          <div id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </section>
+
+        <!-- RIWAYAT PEMBELIAN PELANGGAN DI LUAR -->
+        <section id="customerPurchaseHistoryOuterSection" class="app-card p-4 space-y-3 border-2 border-[var(--border-strong)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-accent-soft text-accent text-[10px] font-black uppercase">Riwayat Order</span>
+                <h3 class="text-sm sm:text-base font-black">🧾 History Pesanan WA Saya</h3>
+                <span id="outerHistoryCountBadge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 text-[10px] font-mono-code font-black">0</span>
+              </div>
+              <p class="text-[11px] font-semibold text-[var(--text-secondary)] mt-0.5">Kirim ulang pesanan ke WhatsApp Admin atau lihat nota belanjaanmu</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="clearAllOuterHistoryBtn" type="button" onclick="clearMyLocalOrderHistory()" class="hidden px-3 py-1.5 rounded-xl bg-rose-600 text-white text-[11px] font-black shadow-sm cursor-pointer">
+                🗑️ Hapus Semua History
+              </button>
+            </div>
+          </div>
+          <div id="outerPurchaseHistoryList" class="space-y-2.5"></div>
+        </section>
+      </div>
+
+      <!-- TAB KANAN: CHECKOUT LANGSUNG KE WHATSAPP ADMIN, UPLOAD BUKTI BAYAR & INFO STORE -->
+      <div id="rightTabPayment" class="hidden lg:block lg:col-span-5 space-y-3.5 lg:sticky lg:top-16 lg:max-h-[calc(100vh-80px)] lg:overflow-y-auto thin-scroll pr-0.5">
+
+        <div class="app-card p-2 grid grid-cols-3 gap-1.5 text-[11px] font-black">
+          <button type="button" id="rightSubBtnCheckout" onclick="switchRightPanelSubTab('checkout')" class="py-2 px-2 rounded-xl btn-accent flex items-center justify-center gap-1 cursor-pointer">
+            <span>💬</span><span>Order WA</span>
+          </button>
+          <button type="button" id="rightSubBtnPoints" onclick="switchRightPanelSubTab('points')" class="py-2 px-2 rounded-xl app-elevated flex items-center justify-center gap-1 cursor-pointer">
+            <span>📍</span><span>Info Store</span>
+          </button>
+          <button type="button" id="rightSubBtnOrders" onclick="switchRightPanelSubTab('orders')" class="py-2 px-2 rounded-xl app-elevated flex items-center justify-center gap-1 cursor-pointer relative">
+            <span>📦</span><span>Orderku</span>
+            <span id="rightOrdersCountPill" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[9px] font-mono-code">0</span>
+          </button>
+        </div>
+
+        <!-- PANEL 1: KERANJANG, PEMBAYARAN, UPLOAD BUKTI BAYAR & KIRIM KE WA ADMIN -->
+        <section id="checkoutSection" class="app-card p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-accent-soft text-accent text-[10px] font-black uppercase">Order Box</span>
+              <h2 class="text-sm sm:text-base font-black">🧺 Keranjang &amp; Order WA Admin</h2>
+            </div>
+            <button type="button" onclick="clearCart()" class="text-xs font-extrabold text-rose-600 px-2.5 py-1 rounded-xl app-elevated cursor-pointer">Kosongkan</button>
+          </div>
+
+          <div id="cartList" class="space-y-2 max-h-56 overflow-y-auto thin-scroll pr-0.5"></div>
+
+          <div class="app-elevated p-3">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-extrabold">Total Harga Pesanan</span>
+              <span id="cartTotalText" class="text-lg sm:text-xl font-black text-accent font-mono-code">Rp 0</span>
+            </div>
+          </div>
+
+          <form onsubmit="submitOrderToWhatsAppAdmin(event)" class="space-y-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label for="custNameInput" class="block font-extrabold mb-1">Nama Vaper / Pembeli *</label>
+                <input id="custNameInput" type="text" required placeholder="Nama vaper / pembeli" class="w-full app-input px-3 py-2 text-xs font-bold" />
+              </div>
+              <div>
+                <label for="custWaInput" class="block font-extrabold mb-1">No. HP / WhatsApp *</label>
+                <input id="custWaInput" type="tel" required placeholder="081234567890" class="w-full app-input px-3 py-2 text-xs font-mono-code font-bold" />
+              </div>
+            </div>
+
+            <div class="app-elevated p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="custAddressInput" class="font-extrabold text-xs">Catatan Order / Pickup Store *</label>
+                <button type="button" onclick="toggleDeliveryDetails()" id="toggleDeliveryBtn" class="text-[10px] font-extrabold text-accent bg-[var(--bg-surface)] px-2 py-1 rounded-lg border border-[var(--border-subtle)] cursor-pointer">
+                  ▸ Opsi GPS
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" onclick="applyQuickNote('Pickup di Store vaping.banjarmasin')" class="px-2 py-1 rounded-full text-[10px] font-extrabold btn-accent cursor-pointer">
+                  🏪 Pickup Store
+                </button>
+                <button type="button" onclick="applyQuickNote('Ambil Sore Ini di Store')" class="px-2 py-1 rounded-full text-[10px] font-extrabold bg-[var(--bg-surface)] border border-[var(--border-subtle)] cursor-pointer">
+                  ☀️ Sore Ini
+                </button>
+                <button type="button" onclick="applyQuickNote('Ambil Malam Ini di Store')" class="px-2 py-1 rounded-full text-[10px] font-extrabold bg-[var(--bg-surface)] border border-[var(--border-subtle)] cursor-pointer">
+                  🌙 Malam Ini
+                </button>
+                <button type="button" onclick="applyQuickNote('Pasangin Coil / Kapas Sekalian Bro')" class="px-2 py-1 rounded-full text-[10px] font-extrabold bg-[var(--bg-surface)] border border-[var(--border-subtle)] cursor-pointer">
+                  🔧 Pasang Coil/Kapas
+                </button>
+              </div>
+
+              <input id="custAddressInput" type="text" required value="Pickup di Store vaping.banjarmasin" placeholder="Pilih catatan cepat di atas atau tulis request nikotin / alamat..." class="w-full app-input px-3 py-2 text-xs font-semibold" />
+
+              <div id="deliveryExtraPanel" class="hidden pt-1 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-[var(--text-secondary)]">Titik lokasi pengantaran:</span>
+                  <button type="button" onclick="attachCustomerGps()" class="text-[10px] font-extrabold text-accent bg-accent-soft px-2.5 py-1 rounded-lg cursor-pointer">
+                    📍 Sertakan GPS Saya
+                  </button>
+                </div>
+                <div id="custGpsBadge" class="hidden text-[11px] font-mono-code text-emerald-700 bg-emerald-500/10 px-2.5 py-1.5 rounded-lg flex items-center justify-between">
+                  <span id="custGpsText">📍 Koordinat GPS terlampir</span>
+                  <button type="button" onclick="clearCustomerGps()" class="font-black text-rose-600 cursor-pointer">Hapus</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- METODE PEMBAYARAN -->
+            <div class="space-y-2 pt-0.5">
+              <label class="block font-extrabold">Metode Pembayaran *</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="payBtnCod" onclick="selectPaymentMethod('COD / Bayar di Store')" class="p-2.5 rounded-2xl border-2 border-[var(--accent)] bg-accent-soft text-left transition cursor-pointer">
+                  <div class="text-xs font-black">💵 COD / Cash Store</div>
+                  <div class="text-[10px] text-[var(--text-secondary)]">Bayar pas pickup / COD</div>
+                </button>
+                <button type="button" id="payBtnQris" onclick="selectPaymentMethod('QRIS Dinamis / Transfer')" class="p-2.5 rounded-2xl border border-[var(--border-subtle)] app-elevated text-left transition cursor-pointer">
+                  <div class="text-xs font-black">⚡ QRIS / Transfer</div>
+                  <div class="text-[10px] text-[var(--text-secondary)]">Nominal otomatis terisi</div>
+                </button>
+              </div>
+
+              <div id="qrisPaymentPanel" class="app-elevated p-3.5 rounded-2xl border-2 border-[var(--border-strong)] space-y-2.5 text-center hidden">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 text-[10px] font-black">⚡ QRIS DINAMIS OTOMATIS</span>
+                  <span id="qrisDynamicRefBadge" class="text-[10px] font-mono-code font-bold text-[var(--text-secondary)]">MENUNGGU ITEM</span>
+                </div>
+                <div id="qrisMerchantLabel" class="text-xs font-black uppercase">VAPING BANJARMASIN</div>
+
+                <div class="bg-[var(--bg-surface)] rounded-xl py-2 px-3 border border-[var(--border-subtle)]">
+                  <div class="text-[10px] font-bold text-[var(--text-secondary)]">Nominal Tagihan QRIS Dinamis</div>
+                  <div id="qrisDynamicAmountText" class="text-lg font-black text-accent font-mono-code">Rp 0</div>
+                </div>
+
+                <div class="flex justify-center">
+                  <div id="dynamicQrisQrWrapper" class="bg-white p-3 rounded-2xl border border-[var(--border-subtle)] shadow-sm inline-flex flex-col items-center justify-center">
+                    <div id="dynamicQrisQrBox" class="w-44 h-44 flex items-center justify-center"></div>
+                    <img id="qrisFallbackStaticImg" src="" alt="QRIS Store" class="hidden w-44 h-44 object-contain" />
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-1.5">
+                  <button type="button" onclick="downloadDynamicQrisImage()" class="px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px] font-extrabold cursor-pointer">
+                    💾 Simpan QRIS
+                  </button>
+                  <button type="button" onclick="copyDynamicQrisPayload()" class="px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11px] font-extrabold cursor-pointer">
+                    📋 Salin Kode QRIS
+                  </button>
+                </div>
+
+                <p id="qrisDynamicHelperText" class="text-[11px] text-[var(--text-secondary)] leading-relaxed m-0">Pilih liquid, pod, atau device di <b>Katalog Vape</b> terlebih dahulu agar kode <b>QRIS Dinamis</b> menghasilkan nominal tagihan otomatis.</p>
+              </div>
+            </div>
+
+            <!-- UPLOAD BUKTI PEMBAYARAN (OPSIONAL) -->
+            <div class="app-elevated p-3 rounded-2xl border border-[var(--border-strong)] space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="paymentProofFileInput" class="font-extrabold text-xs text-accent flex items-center gap-1.5 cursor-pointer">
+                  <span>📸</span><span>Upload Bukti Pembayaran (Jika Ada)</span>
+                </label>
+                <span id="paymentProofBadge" class="px-2 py-0.5 rounded-full bg-[var(--bg-surface)] text-[10px] font-bold text-[var(--text-secondary)]">Opsional</span>
+              </div>
+
+              <input id="paymentProofFileInput" type="file" accept="image/*" onchange="handlePaymentProofUpload(event)"
+                class="w-full text-[11px] file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-black file:bg-[var(--bg-surface)] file:text-accent hover:file:opacity-90 cursor-pointer" />
+
+              <div id="paymentProofPreviewBox" class="hidden bg-[var(--bg-surface)] p-2 rounded-xl border border-[var(--border-subtle)] flex items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img id="paymentProofPreviewImg" src="" alt="Bukti Pembayaran" class="w-14 h-14 object-cover rounded-lg border border-[var(--border-subtle)] shrink-0" />
+                  <div class="min-w-0">
+                    <div id="paymentProofFileName" class="text-[11px] font-black truncate text-emerald-700">Bukti transfer terlampir</div>
+                    <div class="text-[10px] text-[var(--text-secondary)]">Tercatat di nota &amp; siap dilampirkan di chat WA Admin</div>
+                  </div>
+                </div>
+                <button type="button" onclick="clearPaymentProof()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-700 text-[10px] font-black shrink-0 cursor-pointer">
+                  Hapus
+                </button>
+              </div>
+            </div>
+
+            <button id="submitOrderBtn" type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black tracking-wide shadow-md flex items-center justify-center gap-2 cursor-pointer transition">
+              <span>💬</span><span id="submitOrderBtnLabel">KIRIM PESANAN KE WHATSAPP ADMIN</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- PANEL 2: LOKASI GPS STORE, JAM BUKA & CATATAN -->
+        <section id="rightPointsAndInfoSection" class="app-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-accent">📍 Info &amp; Lokasi Store</h3>
+            <span id="storeHoursSummaryText" class="px-2 py-0.5 rounded-full bg-accent-soft text-accent font-mono-code text-[10px]">⏰ Open 10:00 – 23:00</span>
+          </div>
+
+          <div class="app-elevated p-3 space-y-2">
+            <div class="text-xs font-black text-accent flex items-center gap-1.5">
+              <span>🏪</span><span id="storeLocationSectionTitle">Lokasi &amp; Kontak vaping.banjarmasin</span>
+            </div>
+            <p id="storeAddressDisplay" class="text-xs font-bold text-[var(--text-primary)] leading-snug m-0">Banjarmasin, Kalimantan Selatan</p>
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[11px]">
+              <span id="storePhoneDisplayText" class="font-mono-code font-bold text-[var(--text-secondary)]">📞 WA Admin: Belum diatur</span>
+              <span id="storeGpsCoordText" class="font-mono-code text-[var(--text-muted)]">Tersedia tautan Google Maps lokasi vape store</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <a id="storeGpsLinkBtn" href="https://www.google.com/maps/search/?api=1&query=Banjarmasin%2C%20Kalimantan%20Selatan" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-[var(--bg-surface)] text-xs font-extrabold text-[var(--text-primary)] flex items-center justify-center gap-1.5 border border-[var(--border-strong)]">
+                <span>🗺️</span><span>Maps Store</span>
+              </a>
+              <a id="storeDirectWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm opacity-50 pointer-events-none">
+                <span>💬</span><span>Chat WA Admin</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="storeNoteBox" class="app-elevated p-3 rounded-xl border border-[var(--border-strong)] flex items-start gap-2">
+            <span class="text-base leading-none mt-0.5">📢</span>
+            <div class="min-w-0 flex-1">
+              <div id="storeNoteSectionTitle" class="text-[10px] font-black text-accent uppercase tracking-wide">Info &amp; Promo vaping.banjarmasin</div>
+              <p id="storeNoteDisplay" class="text-xs font-bold text-[var(--text-primary)] leading-relaxed m-0 mt-0.5">Khusus 18+! Ketuk foto liquid, device, atau cartridge di tab kiri untuk masuk ke keranjang &amp; kirim pesanan langsung ke WhatsApp Admin.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 3: RIWAYAT & NOTA ORDER SAYA -->
+        <section id="myOrdersSection" class="hidden app-card p-4 space-y-3 border-2 border-[var(--border-strong)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h3 class="text-sm font-black">📦 Riwayat Order &amp; Nota</h3>
+              </div>
+              <p class="text-[10px] text-[var(--text-secondary)]">Klik tombol WA Admin untuk mengirim ulang detail pesanan</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="clearMyLocalOrderHistory()" class="px-2.5 py-1 rounded-xl bg-rose-500/15 text-rose-700 text-[10px] font-extrabold cursor-pointer">🗑️ Hapus History</button>
+            </div>
+          </div>
+          <div id="myOrdersList" class="space-y-2.5"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- TOMBOL MP3 PROMOSI MELAYANG DI KIRI BAWAH -->
+  <div id="floatingPromoMp3Wrap" style="position: fixed; left: 12px; bottom: 14px; z-index: 950;" class="transition-all duration-200">
+    <button type="button" id="floatingPromoMp3Btn" onclick="togglePromoAudio()" aria-label="Putar MP3 Promosi"
+      class="btn-accent px-3.5 py-2 rounded-full shadow-2xl border border-white/35 flex items-center gap-2 text-[11px] sm:text-xs font-black cursor-pointer">
+      <span id="promoAudioIcon" class="text-sm leading-none">🎵</span>
+      <span id="promoAudioEq" class="eq-paused flex items-end gap-[2px] h-3.5" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </span>
+      <span id="promoAudioLabel">Promo MP3</span>
+    </button>
+  </div>
+
+  <!-- FLOATING CART BAR DI BAWAH LAYAR (MOBILE) -->
+  <div id="floatingCartBar" style="position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 900;" class="hidden lg:hidden">
+    <button type="button" onclick="scrollToCheckout()" class="w-full py-3 px-4 rounded-2xl btn-accent shadow-2xl flex items-center justify-between text-xs font-black cursor-pointer">
+      <span id="floatingCartCount">💨 0 Item di Keranjang</span>
+      <span id="floatingCartTotal" class="font-mono-code">Rp 0 • Lanjut Order WA →</span>
+    </button>
+  </div>
+
+  <!-- FLOATING BADGE JAM BUKA / TUTUP MELAYANG DI HP -->
+  <div id="mobileFloatingHoursBadge" style="position: fixed; right: 12px; bottom: 14px; z-index: 895;" class="md:hidden pointer-events-none transition-all duration-200">
+    <span id="mobileFloatingHoursText" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-[var(--bg-surface)]/95 backdrop-blur border border-emerald-500/40 shadow-lg text-emerald-700">🟢 Open (10:00–23:00)</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI & KATALOG PASIF (TANPA SUPABASE, TANPA STOK, AUTO-GITHUB)
+    // =========================================================================
+    const LOCAL_CFG_KEY = 'vaping_banjarmasin_passive_cfg_v1';
+    const LOCAL_PRODUCTS_CACHE_KEY = 'vaping_banjarmasin_passive_products_v1';
+    const MY_ORDERS_KEY = 'vaping_banjarmasin_wa_orders_v1';
+    const BUYER_PROFILE_KEY = 'vaping_banjarmasin_buyer_profile_v3';
+    const DEFAULT_ADMIN_PIN = '1234';
+    const PROMO_MP3_URL = 'https://udiereleks-cmd.github.io/vaping.bjm/promo.mp3';
+
+    // Data tertanam yang otomatis di-update saat Admin menyimpan ke GitHub
+    const EMBEDDED_GITHUB_CONFIG = {
+      "owner": "udiereleks-cmd",
+      "repo": "vaping.bjm",
+      "branch": "main",
+      "path": "index.html",
+      "token": ""
+    };
+
+    const EMBEDDED_SYNC_SETTINGS = {
+      "storeName": "vaping.banjarmasin",
+      "storeTagline": "Katalog Liquid, Device, Pod & Order Langsung WhatsApp",
+      "storeAddress": "Banjarmasin, Kalimantan Selatan",
+      "storePhone": "6281234567890",
+      "storeWaNumber": "6281234567890",
+      "storeNote": "Khusus 18+! Ketuk foto liquid, device, atau cartridge di tab kiri untuk masuk ke keranjang & kirim pesanan langsung ke WhatsApp Admin.",
+      "storeGpsUrl": "",
+      "openTime": "10:00",
+      "closeTime": "23:00",
+      "storeOpenMode": "auto",
+      "closedMessage": "Maaf bro, vaping.banjarmasin sedang tutup. Silakan order kembali saat jam buka store.",
+      "qrisMerchant": "VAPING BANJARMASIN",
+      "qrisPayload": "",
+      "qrisImageDataUrl": "",
+      "appLogoDataUrl": "",
+      "bgPreset": "pastel-rose",
+      "bgImageDataUrl": "",
+      "adminPin": "1234"
+    };
+
+    const EMBEDDED_PRODUCTS = [];
+
+    const DEFAULT_QRIS_TEMPLATE = '00020101021126570011ID.DANA.WWW011893600915300000000102090000000010303UMI51440014ID.CO.QRIS.WWW0215ID10200000000010303UMI5204541153033605802ID5918VAPING BANJARMASIN6011BANJARMASIN6105701116304';
+
+    let storeConfig = {
+      adminPin: DEFAULT_ADMIN_PIN,
+      storeName: 'vaping.banjarmasin',
+      storeTagline: 'Katalog Liquid, Device, Pod & Order Langsung WhatsApp',
+      storeAddress: 'Banjarmasin, Kalimantan Selatan',
+      storeGpsUrl: '',
+      storeWaNumber: '6281234567890',
+      storeNote: 'Khusus 18+! Ketuk foto liquid, device, atau cartridge di tab kiri untuk masuk ke keranjang & kirim pesanan langsung ke WhatsApp Admin.',
+      openTime: '10:00',
+      closeTime: '23:00',
+      storeOpenMode: 'auto',
+      closedMessage: 'Maaf bro, vaping.banjarmasin sedang tutup. Silakan order kembali saat jam buka store.',
+      qrisMerchant: 'VAPING BANJARMASIN',
+      qrisPayload: '',
+      qrisImageDataUrl: '',
+      logoDataUrl: '',
+      bgPreset: 'pastel-rose',
+      bgImageDataUrl: '',
+      ghOwner: 'udiereleks-cmd',
+      ghRepo: 'vaping.bjm',
+      ghBranch: 'main',
+      ghPath: 'index.html',
+      ghToken: ''
+    };
+
+    let catalogProducts = [];
+
+    const BG_PRESETS = {
+      'pastel-rose': {
+        bgApp: '#f6f5fc',
+        bgSurface: '#ffffff',
+        bgElevated: '#f3f1fa',
+        bgInput: '#ffffff',
+        borderSubtle: 'rgba(24, 24, 27, 0.08)',
+        textPrimary: '#18181b',
+        textSecondary: '#4b5563',
+        textMuted: '#6b7280',
+        gradient: 'radial-gradient(circle at 8% 4%, rgba(251, 207, 232, 0.55), transparent 42%), radial-gradient(circle at 92% 10%, rgba(186, 230, 253, 0.55), transparent 44%), #f6f5fc',
+        dark: false
+      },
+      'mint-fresh': {
+        bgApp: '#ecfdf5',
+        bgSurface: '#f7fee7',
+        bgElevated: '#d1fae5',
+        bgInput: '#ffffff',
+        borderSubtle: 'rgba(6, 95, 70, 0.14)',
+        textPrimary: '#064e3b',
+        textSecondary: '#047857',
+        textMuted: '#059669',
+        gradient: 'radial-gradient(circle at 10% 6%, rgba(167, 243, 208, 0.65), transparent 42%), radial-gradient(circle at 90% 12%, rgba(186, 230, 253, 0.52), transparent 44%), #ecfdf5',
+        dark: false
+      },
+      'warm-cream': {
+        bgApp: '#fffbeb',
+        bgSurface: '#fefce8',
+        bgElevated: '#fef3c7',
+        bgInput: '#ffffff',
+        borderSubtle: 'rgba(146, 64, 14, 0.14)',
+        textPrimary: '#451a03',
+        textSecondary: '#78350f',
+        textMuted: '#92400e',
+        gradient: 'radial-gradient(circle at 12% 5%, rgba(253, 230, 138, 0.6), transparent 42%), radial-gradient(circle at 88% 12%, rgba(254, 215, 170, 0.6), transparent 44%), #fffbeb',
+        dark: false
+      },
+      'sky-breeze': {
+        bgApp: '#f0f9ff',
+        bgSurface: '#f8fafc',
+        bgElevated: '#e0f2fe',
+        bgInput: '#ffffff',
+        borderSubtle: 'rgba(3, 105, 161, 0.14)',
+        textPrimary: '#0c4a6e',
+        textSecondary: '#0369a1',
+        textMuted: '#0284c7',
+        gradient: 'radial-gradient(circle at 10% 5%, rgba(186, 230, 253, 0.65), transparent 42%), radial-gradient(circle at 90% 10%, rgba(221, 214, 254, 0.55), transparent 44%), #f0f9ff',
+        dark: false
+      },
+      'lavender-mist': {
+        bgApp: '#faf5ff',
+        bgSurface: '#fdf4ff',
+        bgElevated: '#f3e8ff',
+        bgInput: '#ffffff',
+        borderSubtle: 'rgba(107, 33, 168, 0.14)',
+        textPrimary: '#3b0764',
+        textSecondary: '#6b21a8',
+        textMuted: '#7e22ce',
+        gradient: 'radial-gradient(circle at 10% 5%, rgba(233, 213, 255, 0.65), transparent 42%), radial-gradient(circle at 90% 12%, rgba(251, 207, 232, 0.55), transparent 44%), #faf5ff',
+        dark: false
+      },
+      'midnight-slate': {
+        bgApp: '#0f172a',
+        bgSurface: '#1e293b',
+        bgElevated: '#334155',
+        bgInput: '#0f172a',
+        borderSubtle: 'rgba(248, 250, 252, 0.14)',
+        textPrimary: '#f8fafc',
+        textSecondary: '#cbd5e1',
+        textMuted: '#94a3b8',
+        gradient: 'radial-gradient(circle at 12% 6%, rgba(124, 58, 237, 0.35), transparent 45%), radial-gradient(circle at 88% 12%, rgba(225, 29, 116, 0.25), transparent 45%), #0f172a',
+        dark: true
+      }
+    };
+
+    let cart = [];
+    let selectedCategory = 'Semua';
+    let selectedPaymentMethod = 'COD / Bayar di Store';
+    let customerGpsLink = '';
+    let paymentProofDataUrl = '';
+    let paymentProofFileName = '';
+    let toastTimer = null;
+    let floatingProductTimer = null;
+    let tempUploadedQrisDataUrl = '';
+    let tempUploadedLogoDataUrl = '';
+    let tempUploadedBgDataUrl = '';
+    let tempBgPreset = 'pastel-rose';
+    let tempAdminProductPhotoDataUrl = '';
+    let audioCtx = null;
+    let activeReceiptOrder = null;
+    let currentDynamicQrisPayload = '';
+    let activeMobileTab = 'products';
+    let activeRightSubTab = 'checkout';
+    let activeAdminModalTab = 'products';
+    let lastCatalogSignature = '';
+    let lastBestSellerSignature = '';
+    let bestSellerAutoTimer = null;
+    let bestSellerPausedUntil = 0;
+
+    function safeCall(fnName, fn) {
+      try {
+        return fn();
+      } catch (err) {
+        console.error(`[${fnName}] error:`, err);
+        return null;
+      }
+    }
+
+    function saveLocalConfigSafe(cfgObj) {
+      try {
+        localStorage.setItem(LOCAL_CFG_KEY, JSON.stringify(cfgObj));
+      } catch (_) {
+        try {
+          localStorage.setItem(LOCAL_CFG_KEY, JSON.stringify({
+            ...cfgObj,
+            logoDataUrl: '',
+            bgImageDataUrl: '',
+            qrisImageDataUrl: ''
+          }));
+        } catch (_) {}
+      }
+    }
+
+    function saveLocalProductsCache(productsList) {
+      try {
+        localStorage.setItem(LOCAL_PRODUCTS_CACHE_KEY, JSON.stringify(Array.isArray(productsList) ? productsList : []));
+      } catch (_) {}
+    }
+
+    function loadLocalProductsCache() {
+      try {
+        const raw = localStorage.getItem(LOCAL_PRODUCTS_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.map((p, i) => normalizeProductRecord(p, i)).filter(Boolean) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // GITHUB REST API AUTO-COMMIT (SIMPAN OTOMATIS PRODUK & PENGATURAN KE GITHUB)
+    // =========================================================================
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        const chunk = bytes.subarray(i, i + chunkSize);
+        binary += String.fromCharCode.apply(null, chunk);
+      }
+      return btoa(binary);
+    }
+
+    function updateGithubStatusBadge(text, mode = 'ok') {
+      const badge = document.getElementById('githubSyncStatusBadge');
+      const statusText = document.getElementById('githubAutoSaveStatusText');
+      if (badge) {
+        badge.textContent = text;
+        badge.className = mode === 'err'
+          ? 'hidden md:inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-500/15 text-rose-700 cursor-pointer'
+          : mode === 'sync'
+            ? 'hidden md:inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-700 cursor-pointer'
+            : 'hidden md:inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700 cursor-pointer';
+      }
+      if (statusText) {
+        const hasGh = Boolean(storeConfig.ghOwner && storeConfig.ghRepo && storeConfig.ghToken);
+        statusText.textContent = hasGh
+          ? `Terhubung ke GitHub: ${storeConfig.ghOwner}/${storeConfig.ghRepo} (${storeConfig.ghPath || 'index.html'}) • Auto-Push aktif.`
+          : 'Isi GitHub Owner, Repo & Personal Access Token di tab "Pengaturan Store, WA & GitHub" agar produk otomatis tersimpan ke GitHub.';
+      }
+    }
+
+    function buildSyncedHtmlDocument() {
+      const rawWa = (document.getElementById('cfgStoreWa')?.value || storeConfig.storeWaNumber || '').trim();
+      const embeddedSnapshot = {
+        storeName: sanitizeLegacyStoreText(document.getElementById('cfgStoreName')?.value || storeConfig.storeName, 'vaping.banjarmasin'),
+        storeTagline: storeConfig.storeTagline || 'Katalog Liquid, Device, Pod & Order Langsung WhatsApp',
+        storeAddress: sanitizeLegacyStoreText(document.getElementById('cfgStoreAddr')?.value || storeConfig.storeAddress, 'Banjarmasin, Kalimantan Selatan'),
+        storePhone: rawWa,
+        storeWaNumber: rawWa,
+        storeNote: sanitizeLegacyStoreText(document.getElementById('cfgStoreNote')?.value || storeConfig.storeNote, 'Khusus 18+! Ketuk foto liquid, device, atau cartridge di tab kiri untuk masuk ke keranjang & kirim pesanan langsung ke WhatsApp Admin.'),
+        storeGpsUrl: (document.getElementById('cfgStoreGps')?.value || storeConfig.storeGpsUrl || '').trim(),
+        openTime: document.getElementById('cfgOpenTime')?.value || storeConfig.openTime || '10:00',
+        closeTime: document.getElementById('cfgCloseTime')?.value || storeConfig.closeTime || '23:00',
+        storeOpenMode: document.getElementById('cfgStoreOpenMode')?.value || storeConfig.storeOpenMode || 'auto',
+        closedMessage: (document.getElementById('cfgClosedMessage')?.value || storeConfig.closedMessage || '').trim(),
+        qrisMerchant: sanitizeLegacyStoreText(document.getElementById('cfgQrisName')?.value || storeConfig.qrisMerchant, 'VAPING BANJARMASIN'),
+        qrisPayload: (document.getElementById('cfgQrisPayload')?.value || storeConfig.qrisPayload || '').trim(),
+        qrisImageDataUrl: tempUploadedQrisDataUrl || storeConfig.qrisImageDataUrl || '',
+        appLogoDataUrl: tempUploadedLogoDataUrl || storeConfig.logoDataUrl || '',
+        bgPreset: tempBgPreset || storeConfig.bgPreset || 'pastel-rose',
+        bgImageDataUrl: tempUploadedBgDataUrl || storeConfig.bgImageDataUrl || '',
+        adminPin: (document.getElementById('cfgAdminPin')?.value || getActiveAdminPin()).trim() || DEFAULT_ADMIN_PIN
+      };
+
+      const ghMetaSnapshot = {
+        owner: (document.getElementById('cfgGhOwner')?.value || storeConfig.ghOwner || '').trim(),
+        repo: (document.getElementById('cfgGhRepo')?.value || storeConfig.ghRepo || '').trim(),
+        branch: (document.getElementById('cfgGhBranch')?.value || storeConfig.ghBranch || 'main').trim() || 'main',
+        path: (document.getElementById('cfgGhPath')?.value || storeConfig.ghPath || 'index.html').trim() || 'index.html',
+        token: '' // Demi keamanan, PAT tidak ditanamkan ke HTML publik
+      };
+
+      const cleanProductsForEmbed = catalogProducts.map((p, idx) => ({
+        id: String(p.id || `PRD-${idx + 1}`),
+        name: String(p.name || ''),
+        category: String(p.category || 'Umum'),
+        price: Number(p.price || 0),
+        isBestSeller: Boolean(p.isBestSeller || p.bestSeller),
+        imageDataUrl: extractProductPhotoSrc(p)
+      }));
+
+      const cloneDoc = document.documentElement.cloneNode(true);
+      ['adminPinModal', 'configModal', 'customerReceiptModal', 'toastBanner', 'floatingProductBanner'].forEach((id) => {
+        const el = cloneDoc.querySelector(`#${id}`);
+        if (el) {
+          el.classList.add('hidden');
+          if (el.style && el.style.display === 'flex') el.style.display = '';
+        }
+      });
+
+      let docHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+      docHtml = docHtml
+        .replace(/const EMBEDDED_GITHUB_CONFIG = \{[\s\S]*?\n    \};/, `const EMBEDDED_GITHUB_CONFIG = ${JSON.stringify(ghMetaSnapshot, null, 2)};`)
+        .replace(/const EMBEDDED_SYNC_SETTINGS = \{[\s\S]*?\n    \};/, `const EMBEDDED_SYNC_SETTINGS = ${JSON.stringify(embeddedSnapshot, null, 2)};`)
+        .replace(/const EMBEDDED_PRODUCTS = \[[\s\S]*?\];/, `const EMBEDDED_PRODUCTS = ${JSON.stringify(cleanProductsForEmbed, null, 2)};`);
+
+      return docHtml;
+    }
+
+    async function pushFullAppToGithub(showFeedback = false) {
+      const owner = (document.getElementById('cfgGhOwner')?.value || storeConfig.ghOwner || '').trim();
+      const repo = (document.getElementById('cfgGhRepo')?.value || storeConfig.ghRepo || '').trim();
+      const branch = (document.getElementById('cfgGhBranch')?.value || storeConfig.ghBranch || 'main').trim() || 'main';
+      const filePath = (document.getElementById('cfgGhPath')?.value || storeConfig.ghPath || 'index.html').trim().replace(/^\/+/, '') || 'index.html';
+      const token = (document.getElementById('cfgGhToken')?.value || storeConfig.ghToken || '').trim();
+
+      if (!owner || !repo || !token) {
+        if (showFeedback) {
+          showToast('⚠️ Konfigurasi GitHub Belum Lengkap', 'Isi Username GitHub, Nama Repo, dan Personal Access Token (PAT) di tab "Pengaturan Store, WA & GitHub".', true);
+        }
+        return false;
+      }
+
+      updateGithubStatusBadge('Menyimpan ke GitHub...', 'sync');
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath.split('/').map(encodeURIComponent).join('/')}`;
+        const headers = {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        // Ambil SHA file jika sudah ada di repositori
+        let existingSha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+        if (getRes.ok) {
+          const getData = await getRes.json();
+          existingSha = getData.sha || null;
+        } else if (getRes.status !== 404) {
+          const errJson = await getRes.json().catch(() => ({}));
+          throw new Error(errJson.message || `Gagal membaca repo GitHub (HTTP ${getRes.status})`);
+        }
+
+        const htmlContent = buildSyncedHtmlDocument();
+        const base64Content = utf8ToBase64(htmlContent);
+
+        const putBody = {
+          message: `Update katalog & pengaturan vaping.banjarmasin (${catalogProducts.length} produk)`,
+          content: base64Content,
+          branch: branch
+        };
+        if (existingSha) putBody.sha = existingSha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(putBody)
+        });
+
+        if (!putRes.ok) {
+          const putErr = await putRes.json().catch(() => ({}));
+          throw new Error(putErr.message || `Gagal push ke GitHub (HTTP ${putRes.status})`);
+        }
+
+        updateGithubStatusBadge(`GitHub Tersinkron (${catalogProducts.length})`, 'ok');
+        if (showFeedback) {
+          showToast('🐙 Tersimpan Otomatis ke GitHub!', `File ${filePath} di ${owner}/${repo} berhasil diperbarui (${catalogProducts.length} produk).`);
+        }
+        return true;
+      } catch (err) {
+        console.error('GitHub auto-save error:', err);
+        updateGithubStatusBadge('GitHub Error', 'err');
+        if (showFeedback) {
+          showToast('❌ Gagal Push ke GitHub', err?.message || 'Periksa kembali Token PAT (izin Contents: Read & Write) & nama repositori.', true);
+        }
+        return false;
+      }
+    }
+
+    function copySyncedHtmlCodeToClipboard() {
+      const docHtml = buildSyncedHtmlDocument();
+      if (!docHtml) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(docHtml).then(() => {
+          showToast('⚡ Kode HTML Disalin!', 'Paste ke file index.html / order.html di GitHub Anda jika ingin upload manual.');
+        }).catch(() => fallbackCopyText(docHtml));
+      } else {
+        fallbackCopyText(docHtml);
+      }
+    }
+
+    // =========================================================================
+    // UPLOAD BUKTI PEMBAYARAN (OPSIONAL) & WHATSAPP ORDER BUILDER
+    // =========================================================================
+    function handlePaymentProofUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      paymentProofFileName = file.name || 'bukti-pembayaran.jpg';
+      compressImageFileToDataUrl(file, 720, 0.78, false).then((compressedUrl) => {
+        paymentProofDataUrl = compressedUrl;
+        const previewBox = document.getElementById('paymentProofPreviewBox');
+        const previewImg = document.getElementById('paymentProofPreviewImg');
+        const nameEl = document.getElementById('paymentProofFileName');
+        const badgeEl = document.getElementById('paymentProofBadge');
+
+        if (previewImg) previewImg.src = compressedUrl;
+        if (nameEl) nameEl.textContent = paymentProofFileName;
+        if (previewBox) previewBox.classList.remove('hidden');
+        if (badgeEl) {
+          badgeEl.textContent = '✅ Terlampir';
+          badgeEl.className = 'px-2 py-0.5 rounded-full bg-emerald-500/15 text-[10px] font-black text-emerald-700';
+        }
+        showToast('📸 Bukti Pembayaran Dilampirkan', 'Bukti transfer siap dikirim bersama pesanan WhatsApp.');
+      }).catch(() => {
+        showToast('⚠️ Gagal Membaca Gambar', 'Pilih file foto/screenshot bukti pembayaran yang valid.', true);
+      });
+    }
+
+    function clearPaymentProof() {
+      paymentProofDataUrl = '';
+      paymentProofFileName = '';
+      const fileInput = document.getElementById('paymentProofFileInput');
+      const previewBox = document.getElementById('paymentProofPreviewBox');
+      const badgeEl = document.getElementById('paymentProofBadge');
+      if (fileInput) fileInput.value = '';
+      if (previewBox) previewBox.classList.add('hidden');
+      if (badgeEl) {
+        badgeEl.textContent = 'Opsional';
+        badgeEl.className = 'px-2 py-0.5 rounded-full bg-[var(--bg-surface)] text-[10px] font-bold text-[var(--text-secondary)]';
+      }
+    }
+
+    function getActiveAdminWaNumber() {
+      const raw = String(storeConfig.storeWaNumber || '').trim();
+      return normalizeWaNumber(raw);
+    }
+
+    function buildOrderWhatsAppUrl(orderObj) {
+      const waNum = getActiveAdminWaNumber();
+      if (!waNum || !orderObj) return '';
+      const storeName = sanitizeLegacyStoreText(storeConfig.storeName, 'vaping.banjarmasin');
+      const itemsLines = (orderObj.items || []).map((i, idx) => {
+        const sub = Number(i.price || 0) * Number(i.qty || 1);
+        return `${idx + 1}. ${i.name} (${i.qty}x @ ${formatRp(i.price)}) = ${formatRp(sub)}`;
+      }).join('\n');
+
+      const hasProof = Boolean(orderObj.hasPaymentProof || orderObj.paymentProofDataUrl);
+
+      const lines = [
+        `Halo admin *${storeName}*, saya mau order:`,
+        ``,
+        `🧾 *ID Order:* ${orderObj.id || 'ORDER-BARU'}`,
+        `👤 *Nama Vaper:* ${orderObj.customerName || '-'}`,
+        `📱 *No. HP/WA:* ${orderObj.customerPhone || '-'}`,
+        `💳 *Pembayaran:* ${orderObj.paymentMethod || 'COD / Bayar di Store'}`,
+        `📸 *Bukti Pembayaran:* ${hasProof ? 'Sudah dilampirkan (akan dikirim di chat ini)' : 'Belum ada / Bayar di tempat'}`,
+        `📝 *Catatan/Pickup:* ${orderObj.address || 'Pickup di Store'}`,
+        ...(orderObj.gpsLink ? [`📍 *Lokasi GPS:* ${orderObj.gpsLink}`] : []),
+        ``,
+        `🛒 *Rincian Pesanan:*`,
+        itemsLines,
+        ``,
+        `💰 *TOTAL HARGA: ${formatRp(orderObj.total || 0)}*`,
+        ``,
+        `Mohon dicek ya bro, terima kasih! 🙏`
+      ];
+
+      return `https://wa.me/${waNum}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
+    async function copyProofImageToClipboardIfPossible(dataUrl) {
+      if (!dataUrl || !navigator.clipboard || typeof ClipboardItem === 'undefined') return false;
+      try {
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        const pngBlob = blob.type === 'image/png' ? blob : await convertBlobToPngBlob(blob);
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function convertBlobToPngBlob(blob) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(blob);
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          canvas.getContext('2d').drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Blob fail'))), 'image/png');
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    // =========================================================================
+    // KONTROL MP3 PROMOSI MELAYANG DI KIRI BAWAH
+    // =========================================================================
+    function updatePromoAudioUi(isPlaying) {
+      const btn = document.getElementById('floatingPromoMp3Btn');
+      const iconEl = document.getElementById('promoAudioIcon');
+      const eqEl = document.getElementById('promoAudioEq');
+      const labelEl = document.getElementById('promoAudioLabel');
+      if (!btn) return;
+
+      if (isPlaying) {
+        btn.classList.add('promo-mp3-playing');
+        if (iconEl) iconEl.textContent = '⏸️';
+        if (eqEl) eqEl.classList.remove('eq-paused');
+        if (labelEl) labelEl.textContent = 'Jeda Promo';
+      } else {
+        btn.classList.remove('promo-mp3-playing');
+        if (iconEl) iconEl.textContent = '🎵';
+        if (eqEl) eqEl.classList.add('eq-paused');
+        if (labelEl) labelEl.textContent = 'Promo MP3';
+      }
+    }
+
+    function togglePromoAudio() {
+      const audioEl = document.getElementById('promoAudioPlayer');
+      if (!audioEl) return;
+
+      if (!audioEl.src) {
+        audioEl.src = PROMO_MP3_URL;
+      }
+
+      if (audioEl.paused) {
+        audioEl.play()
+          .then(() => {
+            updatePromoAudioUi(true);
+            showToast('🎵 Audio Promosi Diputar', 'Mendengarkan info promo spesial vaping.banjarmasin.');
+          })
+          .catch(() => {
+            updatePromoAudioUi(false);
+            showToast('⚠️ Audio Promosi', 'Ketuk sekali lagi untuk memutar audio promo.', true);
+          });
+      } else {
+        audioEl.pause();
+        updatePromoAudioUi(false);
+      }
+    }
+
+    // =========================================================================
+    // EFEK SENTUH MEMBESAR PADA GAMBAR PRODUK
+    // =========================================================================
+    function pulseProductTouchZoom(el) {
+      if (!el) return;
+      const card = el.closest('.product-card-interactive') || el;
+      card.classList.add('is-touched');
+      setTimeout(() => {
+        card.classList.remove('is-touched');
+      }, 360);
+    }
+
+    // =========================================================================
+    // PRODUK TERLARIS DENGAN SLIDER GAMBAR BERGERAK OTOMATIS
+    // =========================================================================
+    function getBestSellerProducts() {
+      if (!catalogProducts.length) return [];
+      const bestMarked = catalogProducts.filter(p => Boolean(p.isBestSeller || p.bestSeller || p.terlaris));
+      const pool = bestMarked.length > 0 ? bestMarked : catalogProducts;
+      return pool.slice(0, 8);
+    }
+
+    function renderBestSellerSlider(force = false) {
+      const section = document.getElementById('bestSellerSection');
+      const track = document.getElementById('bestSellerTrack');
+      const dotsEl = document.getElementById('bestSellerDots');
+      if (!section || !track) return;
+
+      const bestItems = getBestSellerProducts();
+      const isStoreOpen = evaluateStoreOpenState().isOpen;
+
+      if (!bestItems.length) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      const sig = JSON.stringify({
+        items: bestItems.map(p => `${p.id}:${p.name}:${p.price}:${p.isBestSeller ? 1 : 0}:${Boolean(extractProductPhotoSrc(p))}`),
+        open: isStoreOpen
+      });
+      if (!force && sig === lastBestSellerSignature) return;
+      lastBestSellerSignature = sig;
+
+      section.classList.remove('hidden');
+
+      track.innerHTML = bestItems.map((p, idx) => {
+        const price = Number(p.price ?? 0);
+        const isSealedClosed = !isStoreOpen;
+        const resolvedPhoto = extractProductPhotoSrc(p);
+        const fallbackImg = `https://placehold.co/400x300/f3f1fa/4b5563?text=${encodeURIComponent((p.name || 'Best Seller').slice(0, 14))}`;
+        const imgSrc = resolvedPhoto || fallbackImg;
+        const safeId = escapeHtml(String(p.id || p.name));
+
+        return `
+          <div class="bestseller-slide app-elevated overflow-hidden flex flex-col justify-between text-xs product-card-interactive border border-[var(--border-subtle)]">
+            <div ${isSealedClosed ? '' : `ontouchstart="pulseProductTouchZoom(this)" onclick="pulseProductTouchZoom(this);handlePhotoClick('${safeId}')"`}
+              class="product-photo-wrapper ${isSealedClosed ? 'cursor-not-allowed' : 'product-photo-clickable cursor-pointer'}">
+              <img src="${imgSrc}" loading="lazy" decoding="async" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${fallbackImg}'" class="product-photo ${isSealedClosed ? 'grayscale-[45%]' : ''}" />
+              <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full text-[10px] font-black btn-accent shadow">
+                🔥 Top #${idx + 1}
+              </span>
+            </div>
+            <div class="p-2.5 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="font-extrabold text-xs leading-snug truncate">${escapeHtml(p.name)}</div>
+                <div class="text-[10px] text-[var(--text-muted)] truncate">${escapeHtml(p.category || 'Terlaris')}</div>
+              </div>
+              <div class="flex items-center justify-between gap-1 pt-0.5">
+                <span class="font-black text-xs text-accent font-mono-code">${formatRp(price)}</span>
+                <button type="button" ${isSealedClosed ? 'disabled' : `onclick="pulseProductTouchZoom(this);addToCart('${safeId}', true)"`}
+                  class="px-2.5 py-1 rounded-lg text-[10px] font-black ${isSealedClosed ? 'bg-rose-500/20 text-rose-700 cursor-not-allowed' : 'btn-accent cursor-pointer'}">
+                  ${isSealedClosed ? '🔒 Closed' : '+ Order'}
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      if (dotsEl) {
+        dotsEl.innerHTML = bestItems.map((_, idx) => `
+          <button type="button" onclick="scrollBestSellerToIndex(${idx})" aria-label="Slide ${idx + 1}"
+            class="h-1.5 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-5 bg-[var(--accent)]' : 'w-1.5 bg-slate-400/40'}"></button>
+        `).join('');
+      }
+
+      startBestSellerAutoSlide();
+    }
+
+    function updateBestSellerActiveDot() {
+      const track = document.getElementById('bestSellerTrack');
+      const dotsEl = document.getElementById('bestSellerDots');
+      if (!track || !dotsEl) return;
+      const slides = track.querySelectorAll('.bestseller-slide');
+      if (!slides.length) return;
+      const slideWidth = slides[0].offsetWidth + 10;
+      const activeIdx = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(1, slideWidth))));
+      Array.from(dotsEl.children).forEach((dot, idx) => {
+        dot.className = idx === activeIdx
+          ? 'h-1.5 w-5 rounded-full transition-all cursor-pointer bg-[var(--accent)]'
+          : 'h-1.5 w-1.5 rounded-full transition-all cursor-pointer bg-slate-400/40';
+      });
+    }
+
+    function scrollBestSellerToIndex(idx) {
+      const track = document.getElementById('bestSellerTrack');
+      if (!track) return;
+      const slides = track.querySelectorAll('.bestseller-slide');
+      if (!slides[idx]) return;
+      bestSellerPausedUntil = Date.now() + 5000;
+      track.scrollTo({ left: slides[idx].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      setTimeout(updateBestSellerActiveDot, 320);
+    }
+
+    function slideBestSellers(direction = 1, isAuto = false) {
+      const track = document.getElementById('bestSellerTrack');
+      if (!track) return;
+      const slides = track.querySelectorAll('.bestseller-slide');
+      if (slides.length <= 1) return;
+
+      if (!isAuto) bestSellerPausedUntil = Date.now() + 5500;
+
+      const step = slides[0].offsetWidth + 10;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+
+      if (direction > 0 && track.scrollLeft >= maxScroll - 8) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (direction < 0 && track.scrollLeft <= 8) {
+        track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: direction * step, behavior: 'smooth' });
+      }
+      setTimeout(updateBestSellerActiveDot, 350);
+    }
+
+    function startBestSellerAutoSlide() {
+      if (bestSellerAutoTimer) clearInterval(bestSellerAutoTimer);
+      bestSellerAutoTimer = setInterval(() => {
+        if (document.hidden) return;
+        if (Date.now() < bestSellerPausedUntil) return;
+        slideBestSellers(1, true);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // MANAJEMEN PRODUK PASIF (TANPA STOK, HANYA HARGA) & AUTO-SAVE GITHUB
+    // =========================================================================
+    function switchAdminModalTab(tabName) {
+      activeAdminModalTab = tabName;
+      const btnProd = document.getElementById('adminTabBtnProducts');
+      const btnStore = document.getElementById('adminTabBtnStore');
+      const panelProd = document.getElementById('adminTabPanelProducts');
+      const panelStore = document.getElementById('adminTabPanelStore');
+
+      const activeCls = 'py-2 px-3 rounded-xl btn-accent text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer';
+      const idleCls = 'py-2 px-3 rounded-xl bg-[var(--bg-surface)] text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer';
+
+      if (tabName === 'products') {
+        if (btnProd) btnProd.className = activeCls;
+        if (btnStore) btnStore.className = idleCls;
+        if (panelProd) panelProd.classList.remove('hidden');
+        if (panelStore) panelStore.classList.add('hidden');
+        renderAdminProductsManager();
+      } else {
+        if (btnStore) btnStore.className = activeCls;
+        if (btnProd) btnProd.className = idleCls;
+        if (panelStore) panelStore.classList.remove('hidden');
+        if (panelProd) panelProd.classList.add('hidden');
+      }
+    }
+
+    async function persistProductsToLocalAndGithub(nextProducts, successTitle, successDesc) {
+      catalogProducts = (Array.isArray(nextProducts) ? nextProducts : [])
+        .map((p, idx) => normalizeProductRecord(p, idx))
+        .filter(Boolean);
+
+      saveLocalProductsCache(catalogProducts);
+      renderBestSellerSlider(true);
+      renderCatalog(true);
+      renderAdminProductsManager();
+
+      const pushed = await pushFullAppToGithub(false);
+      if (pushed) {
+        showToast(successTitle, `${successDesc} Otomatis tersimpan ke GitHub!`);
+      } else {
+        showToast(successTitle, `${successDesc} Tersimpan di perangkat ini (lengkapi token GitHub untuk auto-push).`);
+      }
+    }
+
+    function previewAdminProductImageUrl() {
+      const urlVal = (document.getElementById('adminProdImageUrl')?.value || '').trim();
+      const prevEl = document.getElementById('adminProdPhotoPreview');
+      if (!prevEl) return;
+      if (urlVal) {
+        tempAdminProductPhotoDataUrl = urlVal;
+        prevEl.src = urlVal;
+      } else if (!tempAdminProductPhotoDataUrl) {
+        prevEl.src = 'https://placehold.co/120x90/f3f1fa/4b5563?text=Foto';
+      }
+    }
+
+    function handleAdminProductPhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFileToDataUrl(file, 420, 0.78, false).then((compressedUrl) => {
+        tempAdminProductPhotoDataUrl = compressedUrl;
+        const urlInput = document.getElementById('adminProdImageUrl');
+        if (urlInput) urlInput.value = '';
+        const prevEl = document.getElementById('adminProdPhotoPreview');
+        if (prevEl) prevEl.src = compressedUrl;
+        showToast('🖼️ Foto Produk Siap', 'Foto produk berhasil dikompres dan siap disimpan.');
+      });
+    }
+
+    function resetAdminProductForm() {
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal('adminProdEditId', '');
+      setVal('adminProdName', '');
+      setVal('adminProdCategory', '');
+      setVal('adminProdPrice', '');
+      setVal('adminProdImageUrl', '');
+      setVal('adminProdImageFile', '');
+      const bestChk = document.getElementById('adminProdBestSeller');
+      if (bestChk) bestChk.checked = false;
+      tempAdminProductPhotoDataUrl = '';
+      const prevEl = document.getElementById('adminProdPhotoPreview');
+      if (prevEl) prevEl.src = 'https://placehold.co/120x90/f3f1fa/4b5563?text=Foto';
+
+      const titleEl = document.getElementById('adminProdFormTitle');
+      if (titleEl) titleEl.textContent = '➕ Tambah Produk Baru (Otomatis Tersimpan ke GitHub)';
+      const cancelBtn = document.getElementById('adminProdCancelEditBtn');
+      if (cancelBtn) cancelBtn.classList.add('hidden');
+      const saveBtn = document.getElementById('adminSaveProdBtn');
+      if (saveBtn) saveBtn.textContent = '💾 Simpan & Push GitHub';
+    }
+
+    function editAdminProduct(productId) {
+      const prod = findProductById(productId);
+      if (!prod) return;
+
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v;
+      };
+      setVal('adminProdEditId', String(prod.id || prod.name));
+      setVal('adminProdName', prod.name || '');
+      setVal('adminProdCategory', prod.category || 'Umum');
+      setVal('adminProdPrice', Number(prod.price ?? 0));
+
+      const photoSrc = extractProductPhotoSrc(prod);
+      tempAdminProductPhotoDataUrl = photoSrc;
+      setVal('adminProdImageUrl', photoSrc.startsWith('http') ? photoSrc : '');
+      const prevEl = document.getElementById('adminProdPhotoPreview');
+      if (prevEl) {
+        prevEl.src = photoSrc || 'https://placehold.co/120x90/f3f1fa/4b5563?text=Foto';
+      }
+
+      const bestChk = document.getElementById('adminProdBestSeller');
+      if (bestChk) bestChk.checked = Boolean(prod.isBestSeller || prod.bestSeller || prod.terlaris);
+
+      const titleEl = document.getElementById('adminProdFormTitle');
+      if (titleEl) titleEl.textContent = `✏️ Edit Produk: ${prod.name}`;
+      const cancelBtn = document.getElementById('adminProdCancelEditBtn');
+      if (cancelBtn) cancelBtn.classList.remove('hidden');
+      const saveBtn = document.getElementById('adminSaveProdBtn');
+      if (saveBtn) saveBtn.textContent = '✅ Update & Push GitHub';
+    }
+
+    async function saveAdminProductForm() {
+      const editId = (document.getElementById('adminProdEditId')?.value || '').trim();
+      const name = (document.getElementById('adminProdName')?.value || '').trim();
+      const category = (document.getElementById('adminProdCategory')?.value || '').trim() || 'Umum';
+      const price = Math.max(0, Number(document.getElementById('adminProdPrice')?.value || 0));
+      const urlInput = (document.getElementById('adminProdImageUrl')?.value || '').trim();
+      const isBestSeller = Boolean(document.getElementById('adminProdBestSeller')?.checked);
+
+      if (!name) {
+        showToast('⚠️ Nama Produk Wajib Diisi', 'Masukkan nama produk terlebih dahulu.', true);
+        return;
+      }
+
+      const finalPhoto = urlInput || tempAdminProductPhotoDataUrl || '';
+      const saveBtn = document.getElementById('adminSaveProdBtn');
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = '⏳ Menyimpan...';
+      }
+
+      try {
+        const current = [...catalogProducts];
+        if (editId) {
+          const idx = current.findIndex(p => String(p.id || p.name) === editId);
+          if (idx !== -1) {
+            current[idx] = {
+              ...current[idx],
+              name,
+              category,
+              price,
+              isBestSeller,
+              bestSeller: isBestSeller,
+              imageDataUrl: finalPhoto,
+              imageUrl: finalPhoto.startsWith('http') ? finalPhoto : ''
+            };
+          }
+        } else {
+          const newId = 'PRD-' + Date.now().toString().slice(-6) + '-' + Math.floor(Math.random() * 90 + 10);
+          current.unshift({
+            id: newId,
+            name,
+            category,
+            price,
+            isBestSeller,
+            bestSeller: isBestSeller,
+            imageDataUrl: finalPhoto,
+            imageUrl: finalPhoto.startsWith('http') ? finalPhoto : ''
+          });
+        }
+
+        await persistProductsToLocalAndGithub(
+          current,
+          editId ? '✅ Produk Diperbarui' : '✅ Produk Ditambahkan',
+          `"${name}" (${formatRp(price)}) berhasil disimpan.`
+        );
+        resetAdminProductForm();
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = '💾 Simpan & Push GitHub';
+        }
+      }
+    }
+
+    async function toggleProductBestSellerFlag(productId) {
+      const current = [...catalogProducts];
+      const idx = current.findIndex(p => String(p.id || p.name) === String(productId));
+      if (idx === -1) return;
+      const nextFlag = !Boolean(current[idx].isBestSeller || current[idx].bestSeller);
+      current[idx] = {
+        ...current[idx],
+        isBestSeller: nextFlag,
+        bestSeller: nextFlag
+      };
+      await persistProductsToLocalAndGithub(
+        current,
+        nextFlag ? '🔥 Ditandai Terlaris' : 'ℹ️ Dihapus dari Terlaris',
+        `${current[idx].name} diperbarui.`
+      );
+    }
+
+    async function deleteAdminProduct(productId) {
+      const target = catalogProducts.find(p => String(p.id || p.name) === String(productId));
+      if (!target) return;
+      const filtered = catalogProducts.filter(p => String(p.id || p.name) !== String(productId));
+      await persistProductsToLocalAndGithub(
+        filtered,
+        '🗑️ Produk Dihapus',
+        `"${target.name}" berhasil dihapus.`
+      );
+    }
+
+    async function deleteAllProductsConfirm() {
+      if (!catalogProducts.length) {
+        showToast('ℹ️ Katalog Sudah Kosong', 'Tidak ada produk untuk dihapus.');
+        return;
+      }
+      await persistProductsToLocalAndGithub(
+        [],
+        '🧹 Semua Produk Dihapus',
+        'Seluruh katalog produk telah dikosongkan.'
+      );
+    }
+
+    function renderAdminProductsManager() {
+      const listEl = document.getElementById('adminProductsList');
+      const countBadge = document.getElementById('adminProductTotalBadge');
+      const query = (document.getElementById('adminProdSearchInput')?.value || '').trim().toLowerCase();
+
+      if (countBadge) countBadge.textContent = `${catalogProducts.length} Produk`;
+      if (!listEl) return;
+
+      const filtered = catalogProducts.filter(p => {
+        if (!query) return true;
+        return String(p.name || '').toLowerCase().includes(query) || String(p.category || '').toLowerCase().includes(query);
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="text-center py-4 text-[11px] text-[var(--text-muted)] bg-[var(--bg-surface)] rounded-xl">Belum ada produk. Tambahkan produk baru di atas atau Impor dari file JSON/CSV.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const pid = escapeHtml(String(p.id || p.name));
+        const photo = extractProductPhotoSrc(p) || `https://placehold.co/96x72/f3f1fa/4b5563?text=${encodeURIComponent((p.name || 'Item').slice(0, 6))}`;
+        const isBest = Boolean(p.isBestSeller || p.bestSeller || p.terlaris);
+        return `
+          <div class="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-2 flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-2 min-w-0">
+              <img src="${photo}" alt="${escapeHtml(p.name)}" class="w-11 h-9 rounded-lg object-cover shrink-0 border border-[var(--border-subtle)]" />
+              <div class="min-w-0">
+                <div class="font-black truncate flex items-center gap-1">
+                  ${isBest ? '<span title="Produk Terlaris">🔥</span>' : ''}
+                  <span>${escapeHtml(p.name)}</span>
+                </div>
+                <div class="text-[10px] text-[var(--text-secondary)] font-mono-code truncate">
+                  ${escapeHtml(p.category || 'Umum')} • <b>${formatRp(p.price || 0)}</b>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleProductBestSellerFlag('${pid}')" title="Tandai/Hapus Terlaris"
+                class="px-2 py-1 rounded-lg ${isBest ? 'btn-accent' : 'app-elevated'} font-black cursor-pointer">
+                🔥
+              </button>
+              <button type="button" onclick="editAdminProduct('${pid}')"
+                class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-900 font-black cursor-pointer">
+                Edit
+              </button>
+              <button type="button" onclick="deleteAdminProduct('${pid}')"
+                class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-700 font-black cursor-pointer">
+                Hapus
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // EKSPOR & IMPOR PRODUK (JSON & CSV — HANYA HARGA, TANPA STOK)
+    // =========================================================================
+    function exportProductsJson() {
+      if (!catalogProducts.length) {
+        showToast('⚠️ Katalog Kosong', 'Belum ada data produk untuk diekspor.', true);
+        return;
+      }
+      const cleanExport = catalogProducts.map(p => ({
+        id: p.id,
+        name: p.name,
+        category: p.category || 'Umum',
+        price: Number(p.price ?? 0),
+        isBestSeller: Boolean(p.isBestSeller || p.bestSeller),
+        imageUrl: extractProductPhotoSrc(p)
+      }));
+
+      const jsonStr = JSON.stringify({
+        storeName: storeConfig.storeName || 'vaping.banjarmasin',
+        exportedAt: new Date().toISOString(),
+        totalProducts: cleanExport.length,
+        products: cleanExport
+      }, null, 2);
+
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `katalog-vaping-banjarmasin-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📤 Ekspor JSON Berhasil', `${cleanExport.length} produk diekspor ke file JSON.`);
+    }
+
+    function escapeCsvCell(val) {
+      const str = String(val ?? '');
+      if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function exportProductsCsv() {
+      if (!catalogProducts.length) {
+        showToast('⚠️ Katalog Kosong', 'Belum ada data produk untuk diekspor.', true);
+        return;
+      }
+      const headers = ['id', 'name', 'category', 'price', 'isBestSeller', 'imageUrl'];
+      const rows = catalogProducts.map(p => [
+        escapeCsvCell(p.id),
+        escapeCsvCell(p.name),
+        escapeCsvCell(p.category || 'Umum'),
+        escapeCsvCell(Number(p.price ?? 0)),
+        escapeCsvCell(Boolean(p.isBestSeller || p.bestSeller) ? '1' : '0'),
+        escapeCsvCell(extractProductPhotoSrc(p))
+      ].join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `katalog-vaping-banjarmasin-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📊 Ekspor CSV Berhasil', `${catalogProducts.length} produk diekspor ke file CSV.`);
+    }
+
+    function downloadSampleCsvTemplate() {
+      const sampleCsv = [
+        'id,name,category,price,isBestSeller,imageUrl',
+        'PRD-001,"Oat Drips V1 60ml 3mg",Freebase,135000,1,https://placehold.co/400x300/fce7f3/9d174d?text=Oat+Drips+V1',
+        'PRD-002,"Foom Icy Berry 30ml 30mg",Saltnic,110000,1,https://placehold.co/400x300/e0f2fe/0369a1?text=Foom+Berry',
+        'PRD-003,"Oxva Xlim Pro Pod Kit",Pod System,295000,1,https://placehold.co/400x300/f3e8ff/6b21a8?text=Oxva+Xlim+Pro',
+        'PRD-004,"Cartridge Oxva Xlim V3 0.6",Cartridge & Coil,45000,0,https://placehold.co/400x300/fef3c7/92400e?text=Cartridge+V3'
+      ].join('\n');
+
+      const blob = new Blob(['\uFEFF' + sampleCsv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'template-impor-produk-vape.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📄 Template CSV Diunduh', 'Gunakan file template-impor-produk-vape.csv untuk mengisi produk secara massal.');
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if ((ch === ',' || ch === ';') && !inQuotes) {
+          result.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    function parseCsvProductsText(csvText) {
+      const clean = String(csvText || '').replace(/^\uFEFF/, '').trim();
+      const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) return [];
+
+      const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase().trim());
+      const items = [];
+
+      for (let r = 1; r < lines.length; r++) {
+        const cols = parseCsvLine(lines[r]);
+        const rowObj = {};
+        headers.forEach((h, idx) => {
+          rowObj[h] = cols[idx] ?? '';
+        });
+
+        const name = String(rowObj.name || rowObj.nama || rowObj.produk || rowObj.productname || '').trim();
+        if (!name) continue;
+        const category = String(rowObj.category || rowObj.kategori || 'Umum').trim() || 'Umum';
+        const price = Math.max(0, Number(String(rowObj.price || rowObj.harga || 0).replace(/[^\d.-]/g, '')) || 0);
+        const bestRaw = String(rowObj.isbestseller || rowObj.bestseller || rowObj.terlaris || '').toLowerCase();
+        const isBestSeller = ['1', 'true', 'yes', 'ya'].includes(bestRaw);
+        const imgUrl = String(rowObj.imageurl || rowObj.imagedataurl || rowObj.foto || rowObj.gambar || '').trim();
+        const id = String(rowObj.id || rowObj.kode || `IMP-${Date.now().toString().slice(-5)}-${r}`).trim();
+
+        items.push({
+          id,
+          name,
+          category,
+          price,
+          isBestSeller,
+          bestSeller: isBestSeller,
+          imageDataUrl: imgUrl,
+          imageUrl: imgUrl.startsWith('http') ? imgUrl : ''
+        });
+      }
+      return items;
+    }
+
+    async function handleImportProductsFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      try {
+        const text = await file.text();
+        let importedItems = [];
+
+        if (file.name.toLowerCase().endsWith('.json') || text.trim().startsWith('{') || text.trim().startsWith('[')) {
+          const parsed = JSON.parse(text);
+          const rawArr = Array.isArray(parsed) ? parsed : (parsed.products || parsed.items || []);
+          importedItems = rawArr.map((item, i) => {
+            const norm = normalizeProductRecord(item, i);
+            if (!norm) return null;
+            const photo = extractProductPhotoSrc(item);
+            return {
+              ...norm,
+              isBestSeller: Boolean(item.isBestSeller || item.bestSeller || item.terlaris),
+              bestSeller: Boolean(item.isBestSeller || item.bestSeller || item.terlaris),
+              imageDataUrl: photo,
+              imageUrl: photo.startsWith('http') ? photo : ''
+            };
+          }).filter(Boolean);
+        } else {
+          importedItems = parseCsvProductsText(text);
+        }
+
+        if (!importedItems.length) {
+          showToast('⚠️ File Kosong / Format Tidak Valid', 'Pastikan file JSON atau CSV memiliki kolom name, category, dan price.', true);
+          e.target.value = '';
+          return;
+        }
+
+        const replaceAll = Boolean(document.getElementById('importReplaceModeChk')?.checked);
+        let finalProducts = [];
+
+        if (replaceAll) {
+          finalProducts = importedItems;
+        } else {
+          const mergedMap = new Map();
+          catalogProducts.forEach(p => {
+            mergedMap.set(String(p.name || p.id).trim().toLowerCase(), p);
+          });
+          importedItems.forEach(imp => {
+            const key = String(imp.name || imp.id).trim().toLowerCase();
+            const existing = mergedMap.get(key);
+            if (existing) {
+              mergedMap.set(key, {
+                ...existing,
+                ...imp,
+                id: existing.id || imp.id,
+                imageDataUrl: imp.imageDataUrl || extractProductPhotoSrc(existing)
+              });
+            } else {
+              mergedMap.set(key, imp);
+            }
+          });
+          finalProducts = Array.from(mergedMap.values());
+        }
+
+        await persistProductsToLocalAndGithub(
+          finalProducts,
+          '📥 Impor Produk Berhasil!',
+          `${importedItems.length} produk berhasil diimpor (${finalProducts.length} total).`
+        );
+      } catch (err) {
+        console.error('Import error:', err);
+        showToast('❌ Gagal Impor File', err?.message || 'Format file JSON/CSV tidak valid.', true);
+      } finally {
+        e.target.value = '';
+      }
+    }
+
+    // =========================================================================
+    // NORMALISASI PRODUK PASIF & BRANDING TOKO
+    // =========================================================================
+    function normalizeProductRecord(rawItem, idx = 0) {
+      if (!rawItem || typeof rawItem !== 'object') return null;
+      const name = String(
+        rawItem.name ?? rawItem.nama ?? rawItem.productName ?? rawItem.namaBarang ?? rawItem.title ?? ''
+      ).trim();
+      if (!name) return null;
+
+      const id = String(rawItem.id ?? rawItem.productId ?? rawItem.kode ?? rawItem.code ?? `item-${idx}-${name}`).trim();
+      const category = String(rawItem.category ?? rawItem.kategori ?? rawItem.jenis ?? rawItem.type ?? 'Umum').trim() || 'Umum';
+      const price = Number(rawItem.price ?? rawItem.sellPrice ?? rawItem.harga ?? rawItem.hargaJual ?? 0);
+
+      return {
+        ...rawItem,
+        id,
+        name,
+        category,
+        price: Number.isFinite(price) ? price : 0
+      };
+    }
+
+    function sanitizeLegacyStoreText(text, fallbackText) {
+      const val = String(text || '').trim();
+      if (!val || /alhajj|sembako/i.test(val)) return fallbackText;
+      return val;
+    }
+
+    function applyStoreBranding() {
+      const name = sanitizeLegacyStoreText(storeConfig.storeName, 'vaping.banjarmasin');
+      document.title = `Order Online — ${name}`;
+
+      const nameEl = document.getElementById('storeNameHeading');
+      const subEl = document.getElementById('storeSubHeading');
+      const receiptTitleEl = document.getElementById('receiptModalStoreHeading');
+      const locTitleEl = document.getElementById('storeLocationSectionTitle');
+      const noteTitleEl = document.getElementById('storeNoteSectionTitle');
+
+      if (nameEl) nameEl.textContent = name;
+      if (receiptTitleEl) receiptTitleEl.textContent = `🧾 Nota Order — ${name}`;
+      if (locTitleEl) locTitleEl.textContent = `Lokasi & Kontak ${name}`;
+      if (noteTitleEl) noteTitleEl.textContent = `Info & Promo ${name}`;
+      if (subEl) {
+        subEl.textContent = sanitizeLegacyStoreText(
+          storeConfig.storeTagline,
+          'Katalog Liquid, Device, Pod & Order Langsung WhatsApp'
+        );
+      }
+
+      const logoUrl = storeConfig.logoDataUrl || '';
+      const logoWrap = document.getElementById('storeLogoWrap');
+      if (logoWrap) {
+        if (logoUrl) {
+          logoWrap.innerHTML = `<img src="${logoUrl}" alt="Logo ${escapeHtml(name)}" class="w-full h-full object-cover" />`;
+        } else {
+          logoWrap.innerHTML = `
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M4 9.5L6.2 4.5h11.6L20 9.5v9.2a1.3 1.3 0 0 1-1.3 1.3H5.3A1.3 1.3 0 0 1 4 18.7V9.5z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M4 9.5h16M9.5 14h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>`;
+        }
+      }
+
+      const addrText = sanitizeLegacyStoreText(
+        storeConfig.storeAddress,
+        'Banjarmasin, Kalimantan Selatan'
+      );
+      const addrEl = document.getElementById('storeAddressDisplay');
+      if (addrEl) addrEl.textContent = addrText;
+
+      const noteText = sanitizeLegacyStoreText(
+        storeConfig.storeNote,
+        'Khusus 18+! Ketuk foto liquid, device, atau cartridge di tab kiri untuk masuk ke keranjang & kirim pesanan langsung ke WhatsApp Admin.'
+      );
+      const noteEl = document.getElementById('storeNoteDisplay');
+      if (noteEl) noteEl.textContent = noteText;
+
+      const gpsUrl = storeConfig.storeGpsUrl || (addrText ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addrText)}` : '');
+      const gpsBtn = document.getElementById('storeGpsLinkBtn');
+      const gpsCoordEl = document.getElementById('storeGpsCoordText');
+      if (gpsBtn && gpsCoordEl) {
+        if (gpsUrl) {
+          gpsBtn.href = gpsUrl;
+          gpsBtn.classList.remove('opacity-50', 'pointer-events-none');
+          gpsCoordEl.textContent = gpsUrl.includes('q=') ? `GPS: ${decodeURIComponent(gpsUrl.split('q=')[1])}` : 'Maps lokasi store aktif';
+        } else {
+          gpsBtn.href = '#';
+          gpsBtn.classList.add('opacity-50', 'pointer-events-none');
+          gpsCoordEl.textContent = '';
+        }
+      }
+
+      const rawWaStr = String(storeConfig.storeWaNumber || '').trim();
+      const waNum = normalizeWaNumber(rawWaStr);
+      const waBtn = document.getElementById('storeDirectWaBtn');
+      const phoneDisplayEl = document.getElementById('storePhoneDisplayText');
+
+      if (phoneDisplayEl) {
+        phoneDisplayEl.textContent = rawWaStr ? `📞 WA Admin: ${rawWaStr}` : '📞 WA Admin: Belum diatur';
+      }
+
+      if (waBtn) {
+        if (waNum) {
+          const defaultMsg = encodeURIComponent(`Halo admin ${name}, saya mau order / tanya produk bro.`);
+          waBtn.href = `https://wa.me/${waNum}?text=${defaultMsg}`;
+          waBtn.classList.remove('opacity-50', 'pointer-events-none');
+        } else {
+          waBtn.href = '#';
+          waBtn.classList.add('opacity-50', 'pointer-events-none');
+        }
+      }
+
+      updateDynamicQrisDisplay();
+    }
+
+    // =========================================================================
+    // JAM BUKA & TUTUP VAPE STORE
+    // =========================================================================
+    function timeStrToMinutes(hhmm) {
+      const match = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || '').trim());
+      if (!match) return null;
+      const h = Number(match[1]);
+      const m = Number(match[2]);
+      if (h < 0 || h > 23 || m < 0 || m > 59) return null;
+      return h * 60 + m;
+    }
+
+    function getStoreHoursConfig() {
+      const openTime = (storeConfig.openTime || '10:00').trim() || '10:00';
+      const closeTime = (storeConfig.closeTime || '23:00').trim() || '23:00';
+      const mode = (storeConfig.storeOpenMode || 'auto').trim();
+      const closedMessage = sanitizeLegacyStoreText(
+        storeConfig.closedMessage,
+        'Maaf bro, vaping.banjarmasin sedang tutup. Silakan order kembali saat jam buka store.'
+      );
+      return { openTime, closeTime, mode, closedMessage };
+    }
+
+    function evaluateStoreOpenState(overrideOpenTime = null, overrideCloseTime = null, overrideMode = null) {
+      const cfg = getStoreHoursConfig();
+      const openTime = overrideOpenTime || cfg.openTime;
+      const closeTime = overrideCloseTime || cfg.closeTime;
+      const mode = overrideMode || cfg.mode;
+
+      if (mode === 'open') return { isOpen: true, label: `Open • ${openTime}–${closeTime}` };
+      if (mode === 'closed') return { isOpen: false, label: `Closed • ${openTime}–${closeTime}` };
+
+      const openMin = timeStrToMinutes(openTime);
+      const closeMin = timeStrToMinutes(closeTime);
+      if (openMin === null || closeMin === null || openMin === closeMin) {
+        return { isOpen: true, label: `Open • ${openTime}–${closeTime}` };
+      }
+
+      const now = new Date();
+      const curMin = now.getHours() * 60 + now.getMinutes();
+      const isOpenNow = closeMin > openMin
+        ? (curMin >= openMin && curMin < closeMin)
+        : (curMin >= openMin || curMin < closeMin);
+
+      return {
+        isOpen: isOpenNow,
+        label: isOpenNow ? `Open • ${openTime}–${closeTime}` : `Closed • ${openTime}–${closeTime}`
+      };
+    }
+
+    function applyStoreHoursState() {
+      const cfg = getStoreHoursConfig();
+      const status = evaluateStoreOpenState();
+      const storeName = sanitizeLegacyStoreText(storeConfig.storeName, 'vaping.banjarmasin');
+      const badge = document.getElementById('storeOpenStatusBadge');
+      const hoursPill = document.getElementById('storeHoursSummaryText');
+      const closedBanner = document.getElementById('storeClosedBanner');
+      const closedTitle = document.getElementById('storeClosedTitle');
+      const closedDesc = document.getElementById('storeClosedDesc');
+      const catalogSub = document.getElementById('catalogSubtitleText');
+      const submitBtn = document.getElementById('submitOrderBtn');
+      const submitLabel = document.getElementById('submitOrderBtnLabel');
+      const mobileFloatText = document.getElementById('mobileFloatingHoursText');
+
+      if (badge) {
+        badge.textContent = status.isOpen ? `🟢 Open (${cfg.openTime}–${cfg.closeTime})` : `🔒 Closed (${cfg.openTime}–${cfg.closeTime})`;
+        badge.className = status.isOpen
+          ? 'hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700'
+          : 'hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-500/15 text-rose-700';
+      }
+
+      if (mobileFloatText) {
+        mobileFloatText.textContent = status.isOpen ? `🟢 Open (${cfg.openTime}–${cfg.closeTime})` : `🔒 Closed (${cfg.openTime}–${cfg.closeTime})`;
+        mobileFloatText.className = status.isOpen
+          ? 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-[var(--bg-surface)]/95 backdrop-blur border border-emerald-500/40 shadow-lg text-emerald-700'
+          : 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-[var(--bg-surface)]/95 backdrop-blur border border-rose-500/45 shadow-lg text-rose-700';
+      }
+
+      if (hoursPill) hoursPill.textContent = `⏰ Open ${cfg.openTime} – ${cfg.closeTime}`;
+
+      if (catalogSub) {
+        catalogSub.textContent = status.isOpen
+          ? 'Ketuk foto liquid/device untuk masuk keranjang & order ke WhatsApp Admin'
+          : `🔒 ${storeName} sedang tutup (${cfg.openTime} – ${cfg.closeTime}) • Katalog disegel sementara`;
+      }
+
+      if (closedBanner) {
+        if (status.isOpen) {
+          closedBanner.classList.add('hidden');
+        } else {
+          closedBanner.classList.remove('hidden');
+          if (closedTitle) closedTitle.textContent = `${storeName} Sedang Tutup • Katalog Tersegel`;
+          if (closedDesc) closedDesc.textContent = `${cfg.closedMessage} (Jam operasional store: ${cfg.openTime} – ${cfg.closeTime}).`;
+        }
+      }
+
+      if (submitBtn && submitLabel) {
+        if (status.isOpen) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+          submitLabel.textContent = `KIRIM PESANAN KE WHATSAPP ADMIN`;
+        } else {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
+          submitLabel.textContent = `STORE TUTUP (OPEN ${cfg.openTime})`;
+        }
+      }
+
+      renderBestSellerSlider(false);
+      renderCatalog(false);
+    }
+
+    function updateAdminHoursPreview() {
+      const openTime = document.getElementById('cfgOpenTime')?.value || '10:00';
+      const closeTime = document.getElementById('cfgCloseTime')?.value || '23:00';
+      const mode = document.getElementById('cfgStoreOpenMode')?.value || 'auto';
+      const previewEl = document.getElementById('adminLiveHoursPreview');
+      if (!previewEl) return;
+      const st = evaluateStoreOpenState(openTime, closeTime, mode);
+      previewEl.textContent = st.label;
+      previewEl.className = st.isOpen
+        ? 'px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-700'
+        : 'px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/15 text-rose-700';
+    }
+
+    // =========================================================================
+    // GENERATOR QRIS DINAMIS EMVCo
+    // =========================================================================
+    function computeCrc16Ccitt(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+          } else {
+            crc = (crc << 1) & 0xFFFF;
+          }
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function parseEmvTlv(raw) {
+      const tags = [];
+      let i = 0;
+      while (i + 4 <= raw.length) {
+        const tag = raw.slice(i, i + 2);
+        const len = parseInt(raw.slice(i + 2, i + 4), 10);
+        if (Number.isNaN(len) || len < 0 || i + 4 + len > raw.length) break;
+        const val = raw.slice(i + 4, i + 4 + len);
+        tags.push({ tag, val });
+        i += 4 + len;
+      }
+      return tags;
+    }
+
+    function buildDynamicQrisString(baseStaticPayload, amountInt, merchantNameOverride = '') {
+      const cleanBase = String(baseStaticPayload || '').trim() || DEFAULT_QRIS_TEMPLATE;
+      const numericAmount = Math.max(0, Math.round(Number(amountInt) || 0));
+
+      if (!cleanBase.startsWith('000201')) {
+        return `${cleanBase}|AMOUNT:${numericAmount}|CURRENCY:IDR`;
+      }
+
+      const parsed = parseEmvTlv(cleanBase);
+      if (!parsed.length) return cleanBase;
+
+      const filtered = [];
+      let hasTag01 = false;
+      let hasTag54 = false;
+
+      for (const item of parsed) {
+        if (item.tag === '63') continue;
+        if (item.tag === '01') {
+          hasTag01 = true;
+          filtered.push({ tag: '01', val: numericAmount > 0 ? '12' : '11' });
+        } else if (item.tag === '54') {
+          hasTag54 = true;
+          if (numericAmount > 0) filtered.push({ tag: '54', val: String(numericAmount) });
+        } else if (item.tag === '59' && merchantNameOverride) {
+          filtered.push({ tag: '59', val: merchantNameOverride.slice(0, 25).toUpperCase() });
+        } else {
+          filtered.push(item);
+        }
+      }
+
+      if (!hasTag01) filtered.splice(1, 0, { tag: '01', val: numericAmount > 0 ? '12' : '11' });
+
+      if (!hasTag54 && numericAmount > 0) {
+        const idx53 = filtered.findIndex(t => t.tag === '53');
+        const insertIdx = idx53 !== -1 ? idx53 + 1 : filtered.length;
+        filtered.splice(insertIdx, 0, { tag: '54', val: String(numericAmount) });
+      }
+
+      let body = filtered.map(t => `${t.tag}${String(t.val.length).padStart(2, '0')}${t.val}`).join('');
+      body += '6304';
+      return body + computeCrc16Ccitt(body);
+    }
+
+    function updateDynamicQrisDisplay() {
+      const merchant = (storeConfig.qrisMerchant || storeConfig.storeName || 'VAPING BANJARMASIN').trim();
+      const basePayload = (storeConfig.qrisPayload || '').trim();
+      const staticFallbackImg = (storeConfig.qrisImageDataUrl || '').trim();
+      const totalAmount = cart.reduce((sum, i) => sum + (Number(i.qty || 0) * Number(i.price || 0)), 0);
+
+      const merchantEl = document.getElementById('qrisMerchantLabel');
+      const amountEl = document.getElementById('qrisDynamicAmountText');
+      const refBadgeEl = document.getElementById('qrisDynamicRefBadge');
+      const helperEl = document.getElementById('qrisDynamicHelperText');
+      const qrBoxEl = document.getElementById('dynamicQrisQrBox');
+      const staticImgEl = document.getElementById('qrisFallbackStaticImg');
+
+      if (merchantEl) merchantEl.textContent = merchant;
+      if (amountEl) amountEl.textContent = formatRp(totalAmount);
+      if (refBadgeEl) refBadgeEl.textContent = totalAmount > 0 ? `DINAMIS • ${formatRp(totalAmount)}` : 'MENUNGGU ITEM';
+      if (helperEl) {
+        helperEl.innerHTML = totalAmount > 0
+          ? `Scan QRIS Dinamis ${escapeHtml(merchant)} di atas via GoPay, OVO, DANA, ShopeePay, atau M-Banking. Nominal <b>${formatRp(totalAmount)}</b> otomatis muncul. Lalu unggah bukti bayar di bawah jika sudah transfer.`
+          : `Pilih liquid, pod, atau device di <b>Katalog Vape</b> terlebih dahulu agar kode <b>QRIS Dinamis</b> menghasilkan nominal tagihan otomatis.`;
+      }
+
+      const effectiveBasePayload = basePayload || (!staticFallbackImg ? DEFAULT_QRIS_TEMPLATE : '');
+      if (effectiveBasePayload && typeof window.QRCode !== 'undefined' && qrBoxEl) {
+        currentDynamicQrisPayload = buildDynamicQrisString(effectiveBasePayload, totalAmount, merchant);
+        qrBoxEl.classList.remove('hidden');
+        if (staticImgEl) staticImgEl.classList.add('hidden');
+        qrBoxEl.innerHTML = '';
+        new window.QRCode(qrBoxEl, {
+          text: currentDynamicQrisPayload,
+          width: 176,
+          height: 176,
+          colorDark: '#18181b',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel.M
+        });
+      } else if (staticFallbackImg && staticImgEl && qrBoxEl) {
+        currentDynamicQrisPayload = '';
+        qrBoxEl.classList.add('hidden');
+        staticImgEl.src = staticFallbackImg;
+        staticImgEl.classList.remove('hidden');
+      }
+    }
+
+    function downloadDynamicQrisImage() {
+      const qrBoxEl = document.getElementById('dynamicQrisQrBox');
+      const canvas = qrBoxEl ? qrBoxEl.querySelector('canvas') : null;
+      const img = qrBoxEl ? qrBoxEl.querySelector('img') : null;
+      const staticImg = document.getElementById('qrisFallbackStaticImg');
+
+      let dataUrl = '';
+      if (canvas) dataUrl = canvas.toDataURL('image/png');
+      else if (img && img.src) dataUrl = img.src;
+      else if (staticImg && !staticImg.classList.contains('hidden') && staticImg.src) dataUrl = staticImg.src;
+
+      if (!dataUrl) {
+        showToast('⚠️ QRIS Belum Siap', 'Pilih item vape terlebih dahulu untuk membuat QRIS Dinamis.', true);
+        return;
+      }
+
+      const totalAmount = cart.reduce((sum, i) => sum + (i.qty * i.price), 0);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `QRIS-vaping-banjarmasin-Rp${Math.round(totalAmount)}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('💾 QRIS Dinamis Disimpan', `Gambar QRIS nominal ${formatRp(totalAmount)} berhasil diunduh.`);
+    }
+
+    function copyDynamicQrisPayload() {
+      if (!currentDynamicQrisPayload) {
+        showToast('ℹ️ Payload Tidak Tersedia', 'Saat ini menggunakan gambar QRIS statis.', true);
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentDynamicQrisPayload).then(() => {
+          showToast('📋 Kode QRIS Disalin', 'String payload QRIS Dinamis berhasil disalin.');
+        }).catch(() => fallbackCopyText(currentDynamicQrisPayload));
+      } else {
+        fallbackCopyText(currentDynamicQrisPayload);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 Berhasil Disalin', 'Teks berhasil disalin ke clipboard.');
+      } catch (_) {
+        showToast('⚠️ Gagal Menyalin', 'Browser membatasi akses clipboard.', true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // NAVIGASI TAB & UTILITAS TAMPILAN
+    // =========================================================================
+    function switchMobileSplitTab(tabName) {
+      activeMobileTab = tabName;
+      const leftPanel = document.getElementById('leftTabProducts');
+      const rightPanel = document.getElementById('rightTabPayment');
+      const btnLeft = document.getElementById('mobileTabBtnLeft');
+      const btnRight = document.getElementById('mobileTabBtnRight');
+
+      if (!leftPanel || !rightPanel) return;
+
+      if (tabName === 'payment') {
+        leftPanel.classList.add('hidden', 'lg:block');
+        rightPanel.classList.remove('hidden');
+        if (btnRight) btnRight.className = 'py-2 px-3 rounded-xl btn-accent text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer';
+        if (btnLeft) btnLeft.className = 'py-2 px-3 rounded-xl app-elevated text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer';
+      } else {
+        rightPanel.classList.add('hidden', 'lg:block');
+        leftPanel.classList.remove('hidden');
+        if (btnLeft) btnLeft.className = 'py-2 px-3 rounded-xl btn-accent text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer';
+        if (btnRight) btnRight.className = 'py-2 px-3 rounded-xl app-elevated text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer';
+      }
+    }
+
+    function switchRightPanelSubTab(subTab) {
+      activeRightSubTab = subTab;
+      const btnCheckout = document.getElementById('rightSubBtnCheckout');
+      const btnPoints = document.getElementById('rightSubBtnPoints');
+      const btnOrders = document.getElementById('rightSubBtnOrders');
+
+      const activeCls = 'py-2 px-2 rounded-xl btn-accent flex items-center justify-center gap-1 cursor-pointer';
+      const idleCls = 'py-2 px-2 rounded-xl app-elevated flex items-center justify-center gap-1 cursor-pointer';
+
+      if (btnCheckout) btnCheckout.className = subTab === 'checkout' ? activeCls : idleCls;
+      if (btnPoints) btnPoints.className = subTab === 'points' ? activeCls : idleCls;
+      if (btnOrders) btnOrders.className = subTab === 'orders' ? `${activeCls} relative` : `${idleCls} relative`;
+
+      const targetMap = {
+        checkout: document.getElementById('checkoutSection'),
+        points: document.getElementById('rightPointsAndInfoSection'),
+        orders: document.getElementById('myOrdersSection')
+      };
+      const targetEl = targetMap[subTab];
+      if (targetEl) {
+        if (subTab === 'orders' && targetEl.classList.contains('hidden')) {
+          const outerHist = document.getElementById('customerPurchaseHistoryOuterSection');
+          if (outerHist) outerHist.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          showToast('ℹ️ Belum Ada Order', 'Kamu belum memiliki riwayat order WA di perangkat ini.');
+          return;
+        }
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function extractProductPhotoSrc(product) {
+      if (!product || typeof product !== 'object') return '';
+      const candidates = [
+        product.imageDataUrl, product.photoDataUrl, product.photoUrl, product.imageUrl,
+        product.thumbnailUrl, product.photo, product.foto, product.gambar, product.image,
+        product.img, product.imgUrl, product.thumbnail, product.thumb, product.url
+      ];
+
+      for (const raw of candidates) {
+        if (!raw || typeof raw !== 'string') continue;
+        const val = raw.trim();
+        if (!val) continue;
+        if (val.startsWith('data:image/') || val.startsWith('http://') || val.startsWith('https://') || val.startsWith('blob:') || val.startsWith('/')) {
+          return val;
+        }
+      }
+      return '';
+    }
+
+    function compressImageFileToDataUrl(file, maxWidth = 420, quality = 0.78, preserveTransparency = false) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          reject(new Error('File bukan gambar'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              const mime = preserveTransparency && file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+              resolve(canvas.toDataURL(mime, quality));
+            } catch (_) {
+              resolve(String(reader.result || ''));
+            }
+          };
+          img.onerror = () => resolve(String(reader.result || ''));
+          img.src = String(reader.result || '');
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playAddCartSound() {
+      try {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.11);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.12);
+      } catch (_) {}
+    }
+
+    function showFloatingProductAdded(productName, qtyInCart) {
+      const banner = document.getElementById('floatingProductBanner');
+      const textEl = document.getElementById('floatingProductText');
+      if (!banner || !textEl) return;
+      textEl.textContent = `+1 ${productName} (Total: ${qtyInCart} di keranjang)`;
+      banner.classList.remove('hidden');
+      if (floatingProductTimer) clearTimeout(floatingProductTimer);
+      floatingProductTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2200);
+    }
+
+    function formatRp(num) {
+      return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function normalizeWaNumber(phone) {
+      let digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      else if (digits.startsWith('8')) digits = '62' + digits;
+      return digits;
+    }
+
+    function showToast(title, msg, isError = false) {
+      const box = document.getElementById('toastBanner');
+      const titleEl = document.getElementById('toastTitle');
+      const msgEl = document.getElementById('toastMessage');
+      if (!box || !titleEl || !msgEl) return;
+      msgEl.textContent = msg;
+      titleEl.textContent = title;
+      titleEl.className = isError ? 'text-[11px] font-black text-rose-600' : 'text-[11px] font-black text-emerald-600';
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 6000);
+    }
+
+    function hideToast() {
+      const box = document.getElementById('toastBanner');
+      if (box) box.classList.add('hidden');
+    }
+
+    function restoreBuyerProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(BUYER_PROFILE_KEY) || '{}');
+        const nameEl = document.getElementById('custNameInput');
+        const waEl = document.getElementById('custWaInput');
+        if (nameEl && saved.name) nameEl.value = saved.name;
+        if (waEl && saved.wa) waEl.value = saved.wa;
+      } catch (_) {}
+    }
+
+    function saveBuyerProfile(name, wa) {
+      try {
+        localStorage.setItem(BUYER_PROFILE_KEY, JSON.stringify({ name: name || '', wa: wa || '' }));
+      } catch (_) {}
+    }
+
+    function applyQuickNote(text) {
+      const input = document.getElementById('custAddressInput');
+      if (!input) return;
+      input.value = text;
+      input.focus();
+    }
+
+    // =========================================================================
+    // RIWAYAT ORDER LOKAL & NOTA PESANAN
+    // =========================================================================
+    function getMyOrderRecords() {
+      try {
+        const list = JSON.parse(localStorage.getItem(MY_ORDERS_KEY) || '[]');
+        if (!Array.isArray(list)) return [];
+        return list.filter(item => item && item.id);
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveMyOrderRecord(orderObj) {
+      if (!orderObj || !orderObj.id) return;
+      const copyForStorage = {
+        ...orderObj,
+        hasPaymentProof: Boolean(orderObj.paymentProofDataUrl || orderObj.hasPaymentProof),
+        paymentProofDataUrl: '' // Hindari quota localStorage penuh karena gambar base64 besar
+      };
+      const list = getMyOrderRecords().filter(o => String(o.id) !== String(orderObj.id));
+      list.unshift(copyForStorage);
+      try {
+        localStorage.setItem(MY_ORDERS_KEY, JSON.stringify(list.slice(0, 30)));
+      } catch (_) {}
+    }
+
+    function removeSingleLocalOrderHistory(orderId) {
+      if (!orderId) return;
+      const remaining = getMyOrderRecords().filter(o => String(o.id) !== String(orderId));
+      try {
+        localStorage.setItem(MY_ORDERS_KEY, JSON.stringify(remaining));
+      } catch (_) {}
+      renderMyOrders();
+      showToast('🗑️ History Dihapus', `Riwayat order ${orderId} telah dihapus.`);
+    }
+
+    function clearMyLocalOrderHistory() {
+      try {
+        localStorage.removeItem(MY_ORDERS_KEY);
+      } catch (_) {}
+      renderMyOrders();
+      showToast('🧹 History Dibersihkan', 'Semua riwayat order di perangkat ini telah dihapus.');
+    }
+
+    function openCustomerReceiptModal(orderId, inMemoryOrder = null) {
+      const order = inMemoryOrder || getMyOrderRecords().find(o => String(o.id) === String(orderId));
+      if (!order) return;
+
+      activeReceiptOrder = order;
+      const modal = document.getElementById('customerReceiptModal');
+      const metaEl = document.getElementById('receiptModalMeta');
+      const bodyEl = document.getElementById('receiptPaperContent');
+      const modalWaBtn = document.getElementById('receiptModalWaBtn');
+      if (!modal || !bodyEl) return;
+
+      if (modalWaBtn) {
+        const waHref = buildOrderWhatsAppUrl(order);
+        if (waHref) {
+          modalWaBtn.href = waHref;
+          modalWaBtn.classList.remove('opacity-50', 'pointer-events-none');
+        } else {
+          modalWaBtn.href = '#';
+          modalWaBtn.classList.add('opacity-50', 'pointer-events-none');
+        }
+      }
+
+      const storeName = sanitizeLegacyStoreText(storeConfig.storeName, 'vaping.banjarmasin');
+      const storeAddr = sanitizeLegacyStoreText(storeConfig.storeAddress, '');
+      const storeWa = String(storeConfig.storeWaNumber || '').trim();
+      const dateText = order.createdAt ? new Date(order.createdAt).toLocaleString('id-ID') : '-';
+      const itemsHtml = (order.items || []).map(i => `
+        <div class="flex justify-between items-start gap-2 py-1 border-b border-dashed border-[var(--border-subtle)]">
+          <div class="min-w-0">
+            <div class="font-extrabold">${escapeHtml(i.name)}</div>
+            <div class="text-[11px] text-[var(--text-secondary)] font-mono-code">${escapeHtml(i.qty)} x ${formatRp(i.price)}</div>
+          </div>
+          <span class="font-mono-code font-black shrink-0">${formatRp(Number(i.price || 0) * Number(i.qty || 1))}</span>
+        </div>`).join('');
+
+      const proofHtml = order.paymentProofDataUrl
+        ? `<div class="pt-2 border-t border-dashed border-[var(--border-subtle)] text-center space-y-1">
+            <div class="text-[10px] font-black text-emerald-700">📸 Bukti Pembayaran Terlampir:</div>
+            <img src="${order.paymentProofDataUrl}" alt="Bukti Bayar" class="max-h-40 mx-auto rounded-xl border border-[var(--border-subtle)]" />
+           </div>`
+        : order.hasPaymentProof
+          ? `<div class="text-[11px] font-bold text-emerald-700">📸 Bukti Pembayaran: Terlampir saat checkout</div>`
+          : '';
+
+      if (metaEl) metaEl.textContent = `${order.id} • ${dateText}`;
+      bodyEl.innerHTML = `
+        <div class="text-center border-b border-dashed border-[var(--border-subtle)] pb-2">
+          <div class="text-sm font-black">${escapeHtml(storeName)}</div>
+          ${storeAddr ? `<div class="text-[11px] text-[var(--text-secondary)]">${escapeHtml(storeAddr)}</div>` : ''}
+          ${storeWa ? `<div class="text-[10px] font-mono-code text-[var(--text-secondary)]">WA Admin: ${escapeHtml(storeWa)}</div>` : ''}
+          <div class="text-[11px] font-mono-code mt-0.5">No. Nota: <b>${escapeHtml(order.id)}</b></div>
+        </div>
+        <div class="space-y-1 text-[11px]">
+          <div class="flex justify-between"><span class="text-[var(--text-secondary)]">Vaper / Pembeli:</span><span class="font-extrabold">${escapeHtml(order.customerName || '-')}</span></div>
+          <div class="flex justify-between"><span class="text-[var(--text-secondary)]">No. HP/WA:</span><span class="font-mono-code font-bold">${escapeHtml(order.customerPhone || '-')}</span></div>
+          <div class="flex justify-between"><span class="text-[var(--text-secondary)]">Pembayaran:</span><span class="font-bold">${escapeHtml(order.paymentMethod || 'COD / Bayar di Store')}</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--text-secondary)] shrink-0">Catatan/Pickup:</span><span class="font-bold text-right">${escapeHtml(order.address || 'Pickup di Store')}</span></div>
+        </div>
+        <div class="pt-1">${itemsHtml}</div>
+        <div class="flex justify-between items-center pt-1 text-sm font-black">
+          <span>TOTAL</span>
+          <span class="text-accent font-mono-code">${formatRp(order.total)}</span>
+        </div>
+        ${proofHtml}
+      `;
+
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+
+    function closeCustomerReceiptModal() {
+      const modal = document.getElementById('customerReceiptModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    function buildReceiptPlainText(order) {
+      const storeName = sanitizeLegacyStoreText(storeConfig.storeName, 'vaping.banjarmasin');
+      const storeAddr = sanitizeLegacyStoreText(storeConfig.storeAddress, '');
+      const storeWa = String(storeConfig.storeWaNumber || '').trim();
+      const dateText = order.createdAt ? new Date(order.createdAt).toLocaleString('id-ID') : '-';
+      const lines = [
+        '========================================',
+        storeName,
+        ...(storeAddr ? [storeAddr] : []),
+        ...(storeWa ? [`WA Admin: ${storeWa}`] : []),
+        '----------------------------------------',
+        `No. Nota   : ${order.id}`,
+        `Tanggal    : ${dateText}`,
+        `Vaper      : ${order.customerName || '-'}`,
+        `No. HP/WA  : ${order.customerPhone || '-'}`,
+        `Pembayaran : ${order.paymentMethod || 'COD / Bayar di Store'}`,
+        `Bukti Bayar: ${(order.hasPaymentProof || order.paymentProofDataUrl) ? 'Terlampir' : 'Tidak ada'}`,
+        `Catatan    : ${order.address || 'Pickup di Store'}`,
+        '----------------------------------------',
+        'RINCIAN PESANAN:'
+      ];
+
+      (order.items || []).forEach(i => {
+        const sub = Number(i.price || 0) * Number(i.qty || 1);
+        lines.push(`- ${i.name} (${i.qty} x ${formatRp(i.price)}) = ${formatRp(sub)}`);
+      });
+
+      lines.push('----------------------------------------');
+      lines.push(`TOTAL HARGA: ${formatRp(order.total)}`);
+      lines.push('========================================');
+      lines.push(`Terima kasih telah order di ${storeName}!`);
+      return lines.join('\n');
+    }
+
+    function downloadCustomerReceiptTxt() {
+      if (!activeReceiptOrder) return;
+      const text = buildReceiptPlainText(activeReceiptOrder);
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Nota-vaping-banjarmasin-${activeReceiptOrder.id}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('💾 Nota Disimpan', `File Nota-vaping-banjarmasin-${activeReceiptOrder.id}.txt berhasil diunduh.`);
+    }
+
+    function printCustomerReceipt() {
+      if (!activeReceiptOrder) return;
+      const bodyHtml = document.getElementById('receiptPaperContent')?.innerHTML || '';
+      const win = window.open('', '_blank', 'width=420,height=640');
+      if (!win) {
+        window.print();
+        return;
+      }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="UTF-8" />
+          <title>Nota ${escapeHtml(activeReceiptOrder.id)}</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 16px; color: #111; font-size: 13px; }
+            .flex { display: flex; justify-content: space-between; gap: 8px; }
+            .text-center { text-align: center; }
+            .font-bold, .font-extrabold, .font-black { font-weight: 700; }
+            .py-1 { padding: 4px 0; }
+            .pt-1, .pt-2 { padding-top: 8px; }
+            .pb-2 { padding-bottom: 8px; }
+            .border-b { border-bottom: 1px dashed #aaa; }
+            img { max-width: 180px; margin-top: 6px; }
+          </style>
+        </head>
+        <body>${bodyHtml}</body>
+        </html>
+      `);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 150);
+    }
+
+    function renderMyOrders() {
+      const section = document.getElementById('myOrdersSection');
+      const container = document.getElementById('myOrdersList');
+      const pill = document.getElementById('rightOrdersCountPill');
+      const outerList = document.getElementById('outerPurchaseHistoryList');
+      const outerCountBadge = document.getElementById('outerHistoryCountBadge');
+      const clearAllOuterBtn = document.getElementById('clearAllOuterHistoryBtn');
+
+      const mine = getMyOrderRecords();
+
+      if (pill) {
+        if (mine.length > 0) {
+          pill.textContent = String(mine.length);
+          pill.classList.remove('hidden');
+        } else {
+          pill.classList.add('hidden');
+        }
+      }
+
+      if (outerCountBadge) outerCountBadge.textContent = String(mine.length);
+      if (clearAllOuterBtn) {
+        if (mine.length > 0) clearAllOuterBtn.classList.remove('hidden');
+        else clearAllOuterBtn.classList.add('hidden');
+      }
+
+      if (!mine.length) {
+        if (section) section.classList.add('hidden');
+        if (outerList) {
+          outerList.innerHTML = `<div class="app-elevated p-4 text-center text-xs text-[var(--text-muted)]">Belum ada riwayat order WhatsApp di perangkat ini. Pilih liquid, device, atau pod di atas untuk mulai order.</div>`;
+        }
+        return;
+      }
+
+      if (section) section.classList.remove('hidden');
+
+      const renderOrderCard = (o) => {
+        const itemsText = (o.items || []).map(i => `${i.name} (${i.qty}x)`).join(', ');
+        const waHref = buildOrderWhatsAppUrl(o);
+
+        return `
+          <div class="app-elevated p-3 space-y-2 text-xs border border-[var(--border-subtle)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono-code font-black text-accent">${escapeHtml(o.id)}</span>
+                <span class="text-[10px] text-[var(--text-muted)]">${o.createdAt ? new Date(o.createdAt).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : ''}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/15 text-emerald-700">Order WA</span>
+                <button type="button" onclick="removeSingleLocalOrderHistory('${escapeHtml(o.id)}')" title="Hapus riwayat pesanan ini"
+                  class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-700 text-[10px] font-black cursor-pointer">
+                  🗑️ Hapus
+                </button>
+              </div>
+            </div>
+            <div class="text-[11px] font-semibold text-[var(--text-secondary)] leading-snug">${escapeHtml(itemsText)}</div>
+            ${o.hasPaymentProof ? `<div class="text-[10px] font-extrabold text-emerald-700">📸 Bukti pembayaran terlampir</div>` : ''}
+            <div class="flex flex-wrap justify-between items-center gap-1.5 pt-1 border-t border-[var(--border-subtle)]">
+              <span class="text-[11px] text-[var(--text-muted)]">${escapeHtml(o.paymentMethod || 'COD / Bayar di Store')}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono-code font-black">${formatRp(o.total)}</span>
+                ${waHref ? `
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer"
+                  class="px-2.5 py-1 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold shadow-sm">
+                  💬 Kirim WA
+                </a>` : ''}
+                <button type="button" onclick="openCustomerReceiptModal('${escapeHtml(o.id)}')" class="px-2.5 py-1 rounded-xl btn-accent text-[11px] font-extrabold cursor-pointer">
+                  🧾 Nota
+                </button>
+              </div>
+            </div>
+          </div>`;
+      };
+
+      const cardsHtml = mine.map(renderOrderCard).join('');
+      if (container) container.innerHTML = cardsHtml;
+      if (outerList) outerList.innerHTML = cardsHtml;
+    }
+
+    // =========================================================================
+    // PIN ADMIN & FORM PENGATURAN TOKO + GITHUB
+    // =========================================================================
+    function getActiveAdminPin() {
+      return String(storeConfig.adminPin || DEFAULT_ADMIN_PIN).trim() || DEFAULT_ADMIN_PIN;
+    }
+
+    function openAdminGate(ev) {
+      if (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+      const modal = document.getElementById('adminPinModal');
+      const input = document.getElementById('adminPinInput');
+      if (!modal) return;
+      if (input) input.value = '';
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+      setTimeout(() => {
+        if (input) input.focus();
+      }, 60);
+    }
+
+    function closeAdminPinModal() {
+      const modal = document.getElementById('adminPinModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+    }
+
+    function verifyAdminPin(e) {
+      if (e) e.preventDefault();
+      const inputEl = document.getElementById('adminPinInput');
+      const entered = (inputEl ? inputEl.value : '').trim();
+      const activePin = getActiveAdminPin();
+      if (entered !== activePin && entered !== DEFAULT_ADMIN_PIN) {
+        showToast('❌ PIN Salah', 'Hanya Admin Store yang dapat membuka pengaturan ini.', true);
+        return;
+      }
+      closeAdminPinModal();
+      const cfgModal = document.getElementById('configModal');
+      if (cfgModal) {
+        cfgModal.classList.remove('hidden');
+        cfgModal.style.display = 'flex';
+      }
+      safeCall('populateAdminConfigForm', populateAdminConfigForm);
+      safeCall('switchAdminModalTab', () => switchAdminModalTab('products'));
+      safeCall('updateAdminHoursPreview', updateAdminHoursPreview);
+    }
+
+    function closeConfigDrawer() {
+      const cfgModal = document.getElementById('configModal');
+      if (!cfgModal) return;
+      cfgModal.classList.add('hidden');
+      cfgModal.style.display = 'none';
+    }
+
+    function toggleDeliveryDetails() {
+      const panel = document.getElementById('deliveryExtraPanel');
+      const btn = document.getElementById('toggleDeliveryBtn');
+      if (!panel) return;
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        if (btn) btn.textContent = '▾ Sembunyikan GPS';
+      } else {
+        panel.classList.add('hidden');
+        if (btn) btn.textContent = '▸ Opsi GPS';
+      }
+    }
+
+    function initConfiguration() {
+      let saved = {};
+      try {
+        const raw = localStorage.getItem(LOCAL_CFG_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (_) {}
+
+      const embeddedCfg = (EMBEDDED_SYNC_SETTINGS && typeof EMBEDDED_SYNC_SETTINGS === 'object') ? EMBEDDED_SYNC_SETTINGS : {};
+      const embeddedGh = (EMBEDDED_GITHUB_CONFIG && typeof EMBEDDED_GITHUB_CONFIG === 'object') ? EMBEDDED_GITHUB_CONFIG : {};
+
+      storeConfig = {
+        ...storeConfig,
+        ...embeddedCfg,
+        ...saved,
+        storeName: sanitizeLegacyStoreText(saved.storeName || embeddedCfg.storeName, 'vaping.banjarmasin'),
+        storeTagline: sanitizeLegacyStoreText(saved.storeTagline || embeddedCfg.storeTagline, 'Katalog Liquid, Device, Pod & Order Langsung WhatsApp'),
+        storeAddress: sanitizeLegacyStoreText(saved.storeAddress || embeddedCfg.storeAddress, 'Banjarmasin, Kalimantan Selatan'),
+        storeWaNumber: (saved.storeWaNumber || saved.storePhone || embeddedCfg.storeWaNumber || embeddedCfg.storePhone || '6281234567890').trim(),
+        storeGpsUrl: (saved.storeGpsUrl || embeddedCfg.storeGpsUrl || '').trim(),
+        openTime: (saved.openTime || embeddedCfg.openTime || '10:00').trim(),
+        closeTime: (saved.closeTime || embeddedCfg.closeTime || '23:00').trim(),
+        storeNote: sanitizeLegacyStoreText(saved.storeNote || embeddedCfg.storeNote, 'Khusus 18+! Ketuk foto liquid, device, atau cartridge di tab kiri untuk masuk ke keranjang & kirim pesanan langsung ke WhatsApp Admin.'),
+        closedMessage: sanitizeLegacyStoreText(saved.closedMessage || embeddedCfg.closedMessage, 'Maaf bro, vaping.banjarmasin sedang tutup. Silakan order kembali saat jam buka store.'),
+        qrisMerchant: sanitizeLegacyStoreText(saved.qrisMerchant || embeddedCfg.qrisMerchant, 'VAPING BANJARMASIN'),
+        logoDataUrl: (saved.logoDataUrl || saved.appLogoDataUrl || embeddedCfg.appLogoDataUrl || '').trim(),
+        ghOwner: (saved.ghOwner || embeddedGh.owner || 'udiereleks-cmd').trim(),
+        ghRepo: (saved.ghRepo || embeddedGh.repo || 'vaping.bjm').trim(),
+        ghBranch: (saved.ghBranch || embeddedGh.branch || 'main').trim(),
+        ghPath: (saved.ghPath || embeddedGh.path || 'index.html').trim(),
+        ghToken: (saved.ghToken || embeddedGh.token || '').trim()
+      };
+
+      const cachedProducts = loadLocalProductsCache();
+      if (cachedProducts && cachedProducts.length > 0) {
+        catalogProducts = cachedProducts;
+      } else if (Array.isArray(EMBEDDED_PRODUCTS) && EMBEDDED_PRODUCTS.length > 0) {
+        catalogProducts = EMBEDDED_PRODUCTS.map((p, i) => normalizeProductRecord(p, i)).filter(Boolean);
+      } else {
+        catalogProducts = [];
+      }
+
+      saveLocalConfigSafe(storeConfig);
+      updateGithubStatusBadge(
+        storeConfig.ghToken ? `GitHub Siap (${catalogProducts.length})` : `Katalog (${catalogProducts.length})`,
+        'ok'
+      );
+
+      applyStoreBranding();
+      applyThemeAppearance();
+      applyStoreHoursState();
+      updateDynamicQrisDisplay();
+      renderBestSellerSlider(true);
+      renderCatalog(true);
+      renderMyOrders();
+    }
+
+    function populateAdminConfigForm() {
+      const hours = getStoreHoursConfig();
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+
+      setVal('cfgGhOwner', storeConfig.ghOwner || '');
+      setVal('cfgGhRepo', storeConfig.ghRepo || '');
+      setVal('cfgGhBranch', storeConfig.ghBranch || 'main');
+      setVal('cfgGhPath', storeConfig.ghPath || 'index.html');
+      setVal('cfgGhToken', storeConfig.ghToken || '');
+
+      setVal('cfgOpenTime', hours.openTime);
+      setVal('cfgCloseTime', hours.closeTime);
+      setVal('cfgStoreOpenMode', hours.mode);
+      setVal('cfgClosedMessage', hours.closedMessage);
+
+      setVal('cfgAdminPin', getActiveAdminPin());
+      setVal('cfgStoreName', sanitizeLegacyStoreText(storeConfig.storeName, 'vaping.banjarmasin'));
+      setVal('cfgStoreWa', storeConfig.storeWaNumber || '');
+      setVal('cfgStoreAddr', sanitizeLegacyStoreText(storeConfig.storeAddress, ''));
+      setVal('cfgStoreNote', sanitizeLegacyStoreText(storeConfig.storeNote, ''));
+      setVal('cfgStoreGps', storeConfig.storeGpsUrl || '');
+      setVal('cfgQrisName', sanitizeLegacyStoreText(storeConfig.qrisMerchant || storeConfig.storeName, 'VAPING BANJARMASIN'));
+      setVal('cfgQrisPayload', storeConfig.qrisPayload || '');
+
+      tempUploadedQrisDataUrl = storeConfig.qrisImageDataUrl || '';
+      const qrisWrap = document.getElementById('cfgQrisPreviewWrap');
+      const qrisImg = document.getElementById('cfgQrisPreviewImg');
+      if (qrisWrap && qrisImg) {
+        if (tempUploadedQrisDataUrl) {
+          qrisImg.src = tempUploadedQrisDataUrl;
+          qrisWrap.classList.remove('hidden');
+        } else {
+          qrisWrap.classList.add('hidden');
+        }
+      }
+
+      tempUploadedLogoDataUrl = storeConfig.logoDataUrl || '';
+      renderAdminLogoPreview(tempUploadedLogoDataUrl);
+
+      tempBgPreset = storeConfig.bgPreset || 'pastel-rose';
+      tempUploadedBgDataUrl = storeConfig.bgImageDataUrl || '';
+      renderAdminBgPreview(tempUploadedBgDataUrl);
+    }
+
+    function renderAdminLogoPreview(dataUrl) {
+      const box = document.getElementById('cfgLogoPreviewBox');
+      if (!box) return;
+      if (dataUrl) {
+        box.innerHTML = `<img src="${dataUrl}" alt="Logo Preview" class="w-full h-full object-cover" />`;
+      } else {
+        box.innerHTML = '💨';
+      }
+    }
+
+    function renderAdminBgPreview(dataUrl) {
+      const wrap = document.getElementById('cfgBgPreviewWrap');
+      const img = document.getElementById('cfgBgPreviewImg');
+      if (!wrap || !img) return;
+      if (dataUrl) {
+        img.src = dataUrl;
+        wrap.classList.remove('hidden');
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function applyPresetBackground(presetKey) {
+      if (!BG_PRESETS[presetKey]) return;
+      tempBgPreset = presetKey;
+      tempUploadedBgDataUrl = '';
+      storeConfig.bgPreset = presetKey;
+      storeConfig.bgImageDataUrl = '';
+      saveLocalConfigSafe(storeConfig);
+      renderAdminBgPreview('');
+      applyThemeAppearance(presetKey, '');
+      showToast('🎨 Background & Warna Kolom Diubah', `Tema "${presetKey}" diterapkan.`);
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFileToDataUrl(file, 160, 0.76, true).then((compressedUrl) => {
+        tempUploadedLogoDataUrl = compressedUrl;
+        storeConfig.logoDataUrl = compressedUrl;
+        saveLocalConfigSafe(storeConfig);
+        renderAdminLogoPreview(tempUploadedLogoDataUrl);
+        applyStoreBranding();
+        showToast('🖼️ Logo Siap Disimpan', 'Klik "Simpan Pengaturan & Push GitHub" agar logo aktif permanen.');
+      });
+    }
+
+    function resetAdminLogo() {
+      tempUploadedLogoDataUrl = '';
+      storeConfig.logoDataUrl = '';
+      const fileInput = document.getElementById('cfgLogoFile');
+      if (fileInput) fileInput.value = '';
+      renderAdminLogoPreview('');
+      applyStoreBranding();
+    }
+
+    function handleBgUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFileToDataUrl(file, 800, 0.62, false).then((compressedUrl) => {
+        tempUploadedBgDataUrl = compressedUrl;
+        storeConfig.bgImageDataUrl = compressedUrl;
+        saveLocalConfigSafe(storeConfig);
+        renderAdminBgPreview(tempUploadedBgDataUrl);
+        applyThemeAppearance(tempBgPreset, tempUploadedBgDataUrl);
+      });
+    }
+
+    function clearCustomBgImage() {
+      tempUploadedBgDataUrl = '';
+      storeConfig.bgImageDataUrl = '';
+      saveLocalConfigSafe(storeConfig);
+      const fileInput = document.getElementById('cfgBgFile');
+      if (fileInput) fileInput.value = '';
+      renderAdminBgPreview('');
+      applyThemeAppearance(tempBgPreset, '');
+    }
+
+    function applyThemeAppearance(overridePreset = null, overrideBgUrl = null) {
+      const presetKey = overridePreset || storeConfig.bgPreset || 'pastel-rose';
+      const bgImgUrl = overrideBgUrl !== null ? overrideBgUrl : (storeConfig.bgImageDataUrl || '');
+      const preset = BG_PRESETS[presetKey] || BG_PRESETS['pastel-rose'];
+
+      const root = document.documentElement;
+      root.dataset.theme = presetKey;
+      root.style.setProperty('--bg-app', preset.bgApp);
+      root.style.setProperty('--bg-surface', preset.bgSurface);
+      root.style.setProperty('--bg-elevated', preset.bgElevated);
+      root.style.setProperty('--bg-input', preset.bgInput);
+      root.style.setProperty('--text-primary', preset.textPrimary);
+      root.style.setProperty('--text-secondary', preset.textSecondary);
+      root.style.setProperty('--text-muted', preset.textMuted);
+      root.style.setProperty('--border-subtle', preset.borderSubtle);
+
+      if (bgImgUrl) {
+        const veil = preset.dark ? 'rgba(15,23,42,0.72)' : 'rgba(255,255,255,0.72)';
+        root.style.setProperty('--bg-app-gradient', `linear-gradient(${veil}, ${veil}), url("${bgImgUrl}")`);
+        document.body.style.backgroundSize = 'cover';
+        document.body.style.backgroundPosition = 'center';
+      } else {
+        root.style.setProperty('--bg-app-gradient', preset.gradient);
+        document.body.style.backgroundSize = '';
+        document.body.style.backgroundPosition = '';
+      }
+    }
+
+    function handleQrisUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFileToDataUrl(file, 480, 0.78, false).then((compressedUrl) => {
+        tempUploadedQrisDataUrl = compressedUrl;
+        const imgEl = document.getElementById('cfgQrisPreviewImg');
+        const wrapEl = document.getElementById('cfgQrisPreviewWrap');
+        if (imgEl) imgEl.src = tempUploadedQrisDataUrl;
+        if (wrapEl) wrapEl.classList.remove('hidden');
+      });
+    }
+
+    function captureStoreGpsLocation() {
+      if (!navigator.geolocation) {
+        showToast('⚠️ GPS Tidak Didukung', 'Perangkat tidak mendukung geolokasi.', true);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const gpsInput = document.getElementById('cfgStoreGps');
+          if (gpsInput) gpsInput.value = `https://www.google.com/maps?q=${lat},${lng}`;
+          showToast('📍 Lokasi GPS Store Diambil', `${lat}, ${lng}`);
+        },
+        (err) => {
+          showToast('❌ Gagal Ambil GPS', err.message || 'Aktifkan izin lokasi', true);
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    async function saveAdminStoreConfig() {
+      const openTime = document.getElementById('cfgOpenTime')?.value || '10:00';
+      const closeTime = document.getElementById('cfgCloseTime')?.value || '23:00';
+      const storeOpenMode = document.getElementById('cfgStoreOpenMode')?.value || 'auto';
+      const closedMessage = (document.getElementById('cfgClosedMessage')?.value || 'Maaf bro, vaping.banjarmasin sedang tutup. Silakan order kembali saat jam buka store.').trim();
+
+      const ghOwner = (document.getElementById('cfgGhOwner')?.value || '').trim();
+      const ghRepo = (document.getElementById('cfgGhRepo')?.value || '').trim();
+      const ghBranch = (document.getElementById('cfgGhBranch')?.value || 'main').trim() || 'main';
+      const ghPath = (document.getElementById('cfgGhPath')?.value || 'index.html').trim() || 'index.html';
+      const ghToken = (document.getElementById('cfgGhToken')?.value || '').trim();
+
+      const adminPin = (document.getElementById('cfgAdminPin')?.value || DEFAULT_ADMIN_PIN).trim() || DEFAULT_ADMIN_PIN;
+      const storeName = sanitizeLegacyStoreText(document.getElementById('cfgStoreName')?.value, 'vaping.banjarmasin');
+      const storeWa = (document.getElementById('cfgStoreWa')?.value || '').trim();
+      const storeAddr = sanitizeLegacyStoreText(document.getElementById('cfgStoreAddr')?.value, 'Banjarmasin, Kalimantan Selatan');
+      const storeNote = sanitizeLegacyStoreText(document.getElementById('cfgStoreNote')?.value, 'Khusus 18+! Ketuk foto liquid, device, atau cartridge di tab kiri untuk masuk ke keranjang & kirim pesanan langsung ke WhatsApp Admin.');
+      const storeGps = (document.getElementById('cfgStoreGps')?.value || '').trim();
+      const qrisMerchant = sanitizeLegacyStoreText(document.getElementById('cfgQrisName')?.value, 'VAPING BANJARMASIN');
+      const qrisPayload = (document.getElementById('cfgQrisPayload')?.value || '').trim();
+
+      const saveBtn = document.getElementById('saveAdminConfigBtn');
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = '⏳ Menyimpan...';
+      }
+
+      storeConfig = {
+        ...storeConfig,
+        ghOwner,
+        ghRepo,
+        ghBranch,
+        ghPath,
+        ghToken,
+        adminPin,
+        storeName,
+        storeAddress: storeAddr,
+        openTime,
+        closeTime,
+        storeOpenMode,
+        closedMessage,
+        storeWaNumber: storeWa,
+        storeNote,
+        storeGpsUrl: storeGps,
+        qrisMerchant,
+        qrisPayload,
+        qrisImageDataUrl: tempUploadedQrisDataUrl,
+        logoDataUrl: tempUploadedLogoDataUrl,
+        bgPreset: tempBgPreset,
+        bgImageDataUrl: tempUploadedBgDataUrl
+      };
+
+      saveLocalConfigSafe(storeConfig);
+
+      try {
+        const pushed = await pushFullAppToGithub(false);
+        closeConfigDrawer();
+        applyStoreBranding();
+        applyThemeAppearance();
+        applyStoreHoursState();
+        updateDynamicQrisDisplay();
+        if (pushed) {
+          showToast('🐙 Tersimpan & Push ke GitHub!', 'Pengaturan store, WA Admin & katalog otomatis tersimpan ke repositori GitHub.');
+        } else {
+          showToast('✅ Pengaturan Store Tersimpan', 'Pengaturan tersimpan di perangkat ini.');
+        }
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = '💾 Simpan Pengaturan & Push GitHub';
+        }
+      }
+    }
+
+    // =========================================================================
+    // KATALOG PRODUK PASIF (TANPA STOK, HANYA HARGA), KERANJANG & CHECKOUT WA
+    // =========================================================================
+    function findProductById(productId) {
+      const target = String(productId || '').trim();
+      if (!target) return null;
+      return catalogProducts.find(p => String(p.id || p.name) === target) || null;
+    }
+
+    function handlePhotoClick(productId) {
+      addToCart(productId, true);
+    }
+
+    function addToCart(productId, showBanner = false) {
+      if (!evaluateStoreOpenState().isOpen) {
+        const cfg = getStoreHoursConfig();
+        showToast('🔒 Store Sedang Tutup', cfg.closedMessage, true);
+        return;
+      }
+
+      const prod = findProductById(productId);
+      if (!prod) return;
+
+      const existingIdx = cart.findIndex(item => String(item.id) === String(prod.id || prod.name));
+      let newQty = 1;
+      if (existingIdx !== -1) {
+        cart[existingIdx].qty += 1;
+        newQty = cart[existingIdx].qty;
+      } else {
+        cart.push({
+          id: String(prod.id || prod.name),
+          name: prod.name,
+          price: Number(prod.price ?? 0),
+          qty: 1
+        });
+      }
+
+      playAddCartSound();
+      if (showBanner) showFloatingProductAdded(prod.name, newQty);
+      renderCart();
+      updateDynamicQrisDisplay();
+    }
+
+    function updateCartItemQty(productId, delta) {
+      const idx = cart.findIndex(i => String(i.id) === String(productId));
+      if (idx === -1) return;
+      const nextQty = cart[idx].qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else {
+        cart[idx].qty = nextQty;
+      }
+      renderCart();
+      updateDynamicQrisDisplay();
+    }
+
+    function clearCart() {
+      cart = [];
+      renderCart();
+      updateDynamicQrisDisplay();
+    }
+
+    function selectPaymentMethod(methodName) {
+      selectedPaymentMethod = methodName;
+      const btnCod = document.getElementById('payBtnCod');
+      const btnQris = document.getElementById('payBtnQris');
+      const qrisPanel = document.getElementById('qrisPaymentPanel');
+
+      const activeCls = 'p-2.5 rounded-2xl border-2 border-[var(--accent)] bg-accent-soft text-left transition cursor-pointer';
+      const idleCls = 'p-2.5 rounded-2xl border border-[var(--border-subtle)] app-elevated text-left transition cursor-pointer';
+
+      if (methodName.includes('QRIS')) {
+        if (btnQris) btnQris.className = activeCls;
+        if (btnCod) btnCod.className = idleCls;
+        if (qrisPanel) qrisPanel.classList.remove('hidden');
+        updateDynamicQrisDisplay();
+      } else {
+        if (btnCod) btnCod.className = activeCls;
+        if (btnQris) btnQris.className = idleCls;
+        if (qrisPanel) qrisPanel.classList.add('hidden');
+      }
+    }
+
+    function attachCustomerGps() {
+      if (!navigator.geolocation) {
+        showToast('⚠️ GPS Tidak Didukung', 'Browser tidak mendukung geolokasi.', true);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          customerGpsLink = `https://www.google.com/maps?q=${lat},${lng}`;
+          const badge = document.getElementById('custGpsBadge');
+          const txt = document.getElementById('custGpsText');
+          if (badge) badge.classList.remove('hidden');
+          if (txt) txt.textContent = `📍 GPS: ${lat}, ${lng}`;
+          showToast('📍 Lokasi GPS Dilampirkan', 'Koordinat lokasi Anda akan dikirim bersama pesanan WA.');
+        },
+        (err) => {
+          showToast('❌ Gagal Ambil GPS', err.message || 'Aktifkan izin lokasi di HP.', true);
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function clearCustomerGps() {
+      customerGpsLink = '';
+      const badge = document.getElementById('custGpsBadge');
+      if (badge) badge.classList.add('hidden');
+    }
+
+    function scrollToCheckout() {
+      switchMobileSplitTab('payment');
+      switchRightPanelSubTab('checkout');
+      const el = document.getElementById('checkoutSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById('cartList');
+      const totalEl = document.getElementById('cartTotalText');
+      const mobileBadge = document.getElementById('mobileTabCartBadge');
+      const floatingBar = document.getElementById('floatingCartBar');
+      const floatingCount = document.getElementById('floatingCartCount');
+      const floatingTotal = document.getElementById('floatingCartTotal');
+
+      const totalQty = cart.reduce((s, i) => s + Number(i.qty || 0), 0);
+      const totalRp = cart.reduce((s, i) => s + (Number(i.qty || 0) * Number(i.price || 0)), 0);
+
+      if (totalEl) totalEl.textContent = formatRp(totalRp);
+      if (mobileBadge) mobileBadge.textContent = String(totalQty);
+
+      if (floatingBar && floatingCount && floatingTotal) {
+        if (totalQty > 0) {
+          floatingBar.classList.remove('hidden');
+          floatingCount.textContent = `💨 ${totalQty} Item di Keranjang`;
+          floatingTotal.textContent = `${formatRp(totalRp)} • Order WA →`;
+        } else {
+          floatingBar.classList.add('hidden');
+        }
+      }
+
+      if (!listEl) return;
+      if (!cart.length) {
+        listEl.innerHTML = `<div class="app-elevated p-4 text-center text-xs text-[var(--text-muted)]">Keranjang masih kosong. Ketuk foto produk di katalog untuk memilih.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = cart.map(item => `
+        <div class="app-elevated p-2.5 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0 flex-1">
+            <div class="font-extrabold truncate">${escapeHtml(item.name)}</div>
+            <div class="text-[11px] font-mono-code text-accent font-bold">${formatRp(item.price)} x ${item.qty} = ${formatRp(item.price * item.qty)}</div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="updateCartItemQty('${escapeHtml(item.id)}', -1)" class="w-7 h-7 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] font-black cursor-pointer">-</button>
+            <span class="w-6 text-center font-mono-code font-black">${item.qty}</span>
+            <button type="button" onclick="updateCartItemQty('${escapeHtml(item.id)}', 1)" class="w-7 h-7 rounded-lg btn-accent font-black cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectCategoryFilter(catName) {
+      selectedCategory = catName;
+      renderCatalog(true);
+    }
+
+    function renderCatalog(force = false) {
+      const gridEl = document.getElementById('catalogGrid');
+      const pillsEl = document.getElementById('categoryPills');
+      const searchVal = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      if (!gridEl) return;
+
+      const isStoreOpen = evaluateStoreOpenState().isOpen;
+
+      const categories = ['Semua', ...Array.from(new Set(catalogProducts.map(p => String(p.category || 'Umum').trim()).filter(Boolean)))];
+      if (!categories.includes(selectedCategory)) selectedCategory = 'Semua';
+
+      const filtered = catalogProducts.filter(p => {
+        const matchCat = selectedCategory === 'Semua' || String(p.category || 'Umum').trim() === selectedCategory;
+        const matchSearch = !searchVal ||
+          String(p.name || '').toLowerCase().includes(searchVal) ||
+          String(p.category || '').toLowerCase().includes(searchVal);
+        return matchCat && matchSearch;
+      });
+
+      const sig = JSON.stringify({
+        cat: selectedCategory,
+        q: searchVal,
+        open: isStoreOpen,
+        items: filtered.map(p => `${p.id}:${p.name}:${p.price}:${Boolean(extractProductPhotoSrc(p))}`)
+      });
+      if (!force && sig === lastCatalogSignature) return;
+      lastCatalogSignature = sig;
+
+      if (pillsEl) {
+        pillsEl.innerHTML = categories.map(cat => {
+          const isActive = cat === selectedCategory;
+          return `
+            <button type="button" onclick="selectCategoryFilter('${escapeHtml(cat)}')"
+              class="px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer transition ${isActive ? 'btn-accent shadow-sm' : 'app-elevated text-[var(--text-secondary)]'}">
+              ${escapeHtml(cat)}
+            </button>`;
+        }).join('');
+      }
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `
+          <div class="col-span-full app-elevated p-6 text-center space-y-1.5">
+            <div class="text-2xl">💨</div>
+            <div class="text-xs font-black">Produk tidak ditemukan / Katalog masih kosong</div>
+            <p class="text-[11px] text-[var(--text-secondary)] m-0">Admin dapat menambahkan produk &amp; menyimpannya ke GitHub lewat tombol 🔒 di kanan atas.</p>
+          </div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(p => {
+        const price = Number(p.price ?? 0);
+        const isSealedClosed = !isStoreOpen;
+        const resolvedPhoto = extractProductPhotoSrc(p);
+        const fallbackImg = `https://placehold.co/400x300/f3f1fa/4b5563?text=${encodeURIComponent((p.name || 'Produk').slice(0, 14))}`;
+        const imgSrc = resolvedPhoto || fallbackImg;
+        const safeId = escapeHtml(String(p.id || p.name));
+
+        return `
+          <div class="app-elevated overflow-hidden flex flex-col justify-between text-xs product-card-interactive border border-[var(--border-subtle)]">
+            <div ${isSealedClosed ? '' : `ontouchstart="pulseProductTouchZoom(this)" onclick="pulseProductTouchZoom(this);handlePhotoClick('${safeId}')"`}
+              class="product-photo-wrapper ${isSealedClosed ? 'cursor-not-allowed' : 'product-photo-clickable cursor-pointer'}">
+              <img src="${imgSrc}" loading="lazy" decoding="async" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${fallbackImg}'" class="product-photo ${isSealedClosed ? 'grayscale-[45%]' : ''}" />
+            </div>
+            <div class="p-2.5 space-y-1.5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[10px] font-bold text-[var(--text-muted)] truncate">${escapeHtml(p.category || 'Umum')}</div>
+                <div class="font-extrabold text-xs leading-snug line-clamp-2">${escapeHtml(p.name)}</div>
+              </div>
+              <div class="flex items-center justify-between gap-1 pt-1">
+                <span class="font-black text-xs text-accent font-mono-code">${formatRp(price)}</span>
+                <button type="button" ${isSealedClosed ? 'disabled' : `onclick="pulseProductTouchZoom(this);addToCart('${safeId}', true)"`}
+                  class="px-2.5 py-1 rounded-lg text-[10px] font-black ${isSealedClosed ? 'bg-rose-500/20 text-rose-700 cursor-not-allowed' : 'btn-accent cursor-pointer'}">
+                  ${isSealedClosed ? '🔒 Tutup' : '+ Keranjang'}
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function submitOrderToWhatsAppAdmin(e) {
+      if (e) e.preventDefault();
+      if (!evaluateStoreOpenState().isOpen) {
+        showToast('🔒 Store Sedang Tutup', getStoreHoursConfig().closedMessage, true);
+        return;
+      }
+      if (!cart.length) {
+        showToast('⚠️ Keranjang Kosong', 'Pilih minimal 1 produk sebelum mengirim pesanan ke WA Admin.', true);
+        return;
+      }
+
+      const waNum = getActiveAdminWaNumber();
+      if (!waNum) {
+        showToast('⚠️ No. WA Admin Belum Diatur', 'Admin perlu mengisi No. WhatsApp Admin di menu Pengaturan (🔒).', true);
+        return;
+      }
+
+      const custNameRaw = (document.getElementById('custNameInput')?.value || '').trim();
+      const custWaRaw = (document.getElementById('custWaInput')?.value || '').trim();
+      const custAddress = (document.getElementById('custAddressInput')?.value || '').trim() || 'Pickup di Store';
+
+      if (!custNameRaw || !custWaRaw) {
+        showToast('⚠️ Data Belum Lengkap', 'Isi Nama Vaper dan No. HP / WhatsApp terlebih dahulu.', true);
+        return;
+      }
+
+      saveBuyerProfile(custNameRaw, custWaRaw);
+
+      const totalAmount = cart.reduce((sum, i) => sum + (Number(i.qty || 0) * Number(i.price || 0)), 0);
+      const orderId = 'ORD-' + Date.now().toString().slice(-6) + '-' + Math.floor(Math.random() * 90 + 10);
+      const currentProofDataUrl = paymentProofDataUrl;
+
+      const newOrder = {
+        id: orderId,
+        customerName: custNameRaw,
+        customerPhone: custWaRaw,
+        address: customerGpsLink ? `${custAddress} | GPS: ${customerGpsLink}` : custAddress,
+        gpsLink: customerGpsLink || '',
+        paymentMethod: selectedPaymentMethod,
+        hasPaymentProof: Boolean(currentProofDataUrl),
+        paymentProofDataUrl: currentProofDataUrl,
+        items: cart.map(i => ({
+          id: i.id,
+          name: i.name,
+          price: Number(i.price || 0),
+          qty: Number(i.qty || 1)
+        })),
+        total: totalAmount,
+        createdAt: new Date().toISOString()
+      };
+
+      saveMyOrderRecord(newOrder);
+      renderMyOrders();
+      openCustomerReceiptModal(orderId, newOrder);
+
+      let proofCopied = false;
+      if (currentProofDataUrl) {
+        proofCopied = await copyProofImageToClipboardIfPossible(currentProofDataUrl);
+      }
+
+      clearCart();
+      clearPaymentProof();
+
+      const waHref = buildOrderWhatsAppUrl(newOrder);
+      if (waHref) {
+        showToast(
+          '💬 Membuka WhatsApp Admin...',
+          proofCopied
+            ? 'Foto bukti pembayaran otomatis disalin ke clipboard — tinggal Paste di chat WA Admin!'
+            : 'Silakan kirim rincian pesanan (dan lampirkan bukti bayar jika ada) ke chat WA Admin.'
+        );
+        setTimeout(() => {
+          window.open(waHref, '_blank', 'noopener,noreferrer');
+        }, 300);
+      }
+    }
+
+    // =========================================================================
+    // INISIALISASI APLIKASI
+    // =========================================================================
+    window.onload = function () {
+      safeCall('initConfiguration', initConfiguration);
+      safeCall('restoreBuyerProfile', restoreBuyerProfile);
+      safeCall('renderCart', renderCart);
+
+      const track = document.getElementById('bestSellerTrack');
+      if (track) {
+        track.addEventListener('scroll', () => {
+          updateBestSellerActiveDot();
+        }, { passive: true });
+      }
+
+      setInterval(() => {
+        if (!document.hidden) {
+          applyStoreHoursState();
+        }
+      }, 30000);
+    };
+  </script>
+</body>
+</html>
