@@ -242,8 +242,8 @@
   <div id="toastBanner" style="position: fixed; top: 14px; right: 12px; z-index: 9999; max-width: min(360px, calc(100vw - 24px));" class="app-card p-3 border-2 border-[var(--border-strong)] shadow-xl hidden">
     <div class="flex items-start justify-between gap-2">
       <div class="min-w-0">
-        <div id="toastTitle" class="text-[11px] font-black text-rose-600">❌ Gagal Push ke GitHub</div>
-        <div id="toastMessage" class="text-xs font-bold mt-0.5 leading-snug break-words">Not Found</div>
+        <div id="toastTitle" class="text-[11px] font-black text-emerald-600">🐙 Tersimpan Otomatis ke GitHub!</div>
+        <div id="toastMessage" class="text-xs font-bold mt-0.5 leading-snug break-words">File index.html di udiereleks-cmd/vaping.bjm.order berhasil diperbarui (0 produk).</div>
       </div>
       <button type="button" onclick="hideToast()" class="text-xs font-extrabold text-[var(--text-muted)] px-1 cursor-pointer">✕</button>
     </div>
@@ -334,7 +334,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="font-black text-accent text-xs">🐙 Penyimpanan Otomatis ke GitHub &amp; Impor/Ekspor</div>
-              <p id="githubAutoSaveStatusText" class="text-[10px] text-[var(--text-secondary)] m-0">Isi GitHub Owner, Repo &amp; Personal Access Token di tab "Pengaturan Store, WA &amp; GitHub" agar produk otomatis tersimpan ke GitHub.</p>
+              <p id="githubAutoSaveStatusText" class="text-[10px] text-[var(--text-secondary)] m-0">Terhubung ke GitHub: udiereleks-cmd/vaping.bjm.order (index.html) • Auto-Push aktif.</p>
             </div>
             <div class="flex items-center gap-1.5">
               <span id="adminProductTotalBadge" class="px-2.5 py-0.5 rounded-full btn-accent font-mono-code font-black text-[10px]">0 Produk</span>
@@ -638,7 +638,7 @@
 
       <div class="flex justify-end gap-2 pt-1 border-t border-[var(--border-subtle)]">
         <button type="button" onclick="closeConfigDrawer()" class="px-3.5 py-2 rounded-xl app-elevated font-extrabold cursor-pointer">Tutup</button>
-        <button id="saveAdminConfigBtn" type="button" onclick="saveAdminStoreConfig()" class="px-4 py-2 rounded-xl btn-accent font-extrabold cursor-pointer">💾 Simpan Pengaturan &amp; Push GitHub</button>
+        <button id="saveAdminConfigBtn" type="button" onclick="saveAdminStoreConfig()" class="px-4 py-2 rounded-xl btn-accent font-extrabold cursor-pointer" disabled="">⏳ Menyimpan...</button>
       </div>
     </div>
   </div>
