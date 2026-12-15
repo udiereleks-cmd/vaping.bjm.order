@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:57:27.080Z",
+  "updatedAt": "2026-12-15T10:00:24.079Z",
   "storeConfig": {
     "storeName": "vaping.banjarmasin",
     "storeTagline": "Katalog Liquid, Device, Pod & Order Langsung WhatsApp",
@@ -825,6 +825,40 @@
     }
   ],
   "ordersHistory": [
+    {
+      "id": "VBJ-821386",
+      "createdAt": "2026-12-15T10:00:24.079Z",
+      "customerName": "utau",
+      "customerPhone": "08511421878",
+      "address": "Pickup di Store vaping.banjarmasin",
+      "gpsLink": "",
+      "paymentMethod": "QRIS Dinamis",
+      "items": [
+        {
+          "id": "VAPE-MXMRP1ND-2M",
+          "name": "Baterai VRK 18650 3000mAh 40A",
+          "price": 85000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-1O",
+          "name": "Prebuilt Coil Alien Fused Clapton Ni80 (Isi 2)",
+          "price": 35000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-5L",
+          "name": "Kapas Cotton Bacon Prime Authentic",
+          "price": 60000,
+          "qty": 1
+        }
+      ],
+      "total": 180000,
+      "hasPaymentProof": true,
+      "paymentProofName": "WhatsApp Image 2026-12-10 at 21.31.59.jpeg",
+      "paymentProofUrl": "https://raw.githubusercontent.com/udiereleks-cmd/vaping.bjm.order/main/bukti-bayar/VBJ-821386.jpg",
+      "paymentProofPreview": ""
+    },
     {
       "id": "VBJ-141212",
       "createdAt": "2026-12-15T09:49:01.213Z",
