@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:18:29.519Z",
+  "updatedAt": "2026-12-15T22:19:31.295Z",
   "storeConfig": {
     "storeName": "vaping.banjarmasin",
     "storeTagline": "Katalog Liquid, Device, Pod & Order Langsung WhatsApp",
@@ -32,6 +32,19 @@
     "ghToken": ""
   },
   "products": [
+    {
+      "id": "imp_1797340901536_1",
+      "name": "Oxpa slim pro",
+      "category": "freebash",
+      "variants": [
+        "3mg",
+        "4mg",
+        "5mg"
+      ],
+      "price": 50000,
+      "imageUrl": "data:image/jpeg;base64",
+      "isBestSeller": false
+    },
     {
       "id": "imp_1797340901536_2",
       "name": "Pinset Keramik Vape Tweezer",
