@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T13:11:11.582Z",
+  "updatedAt": "2026-12-15T13:24:06.816Z",
   "storeConfig": {
     "storeName": "vaping.banjarmasin",
     "storeTagline": "Katalog Liquid, Device, Pod & Order Langsung WhatsApp",
-    "storeAddress": "Banjarmasin, Kalimantan Selatan",
-    "storeWaNumber": "",
+    "storeAddress": "Jl. K. S. Tubun No.172, Kelayan Bar., Kec. Banjarmasin Sel., Kota Banjarmasin, Kalimantan Selatan 70234",
+    "storeWaNumber": "085750222212",
     "storeNote": "Khusus 18+! Ketuk foto liquid, device, atau cartridge di tab kiri untuk pilih varian & masuk keranjang order.",
     "storeGpsUrl": "https://maps.app.goo.gl/dGrhaixbUYZRbsnT9",
     "showProductPrices": true,
@@ -31,6 +31,1239 @@
     "ghPath": "index.html",
     "ghToken": ""
   },
-  "products": [],
+  "products": [
+    {
+      "id": "imp_1797340901536_1",
+      "name": "Oxpa slim pro",
+      "category": "freebash",
+      "variants": [
+        "3mg",
+        "4mg",
+        "5mg"
+      ],
+      "price": 50000,
+      "imageUrl": "data:image/jpeg;base64",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_2",
+      "name": "Pinset Keramik Vape Tweezer",
+      "category": "Aksesoris",
+      "variants": [
+        "Black",
+        "Silver"
+      ],
+      "price": 30000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Pinset+Keramik+Vape+Tweezer+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_3",
+      "name": "Lanyard Vape Oxva Xlim Original",
+      "category": "Aksesoris",
+      "variants": [
+        "Black",
+        "Grey",
+        "Purple"
+      ],
+      "price": 25000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Lanyard+Vape+Oxva+Xlim+Original+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_4",
+      "name": "Kawat Vape Ni80 Sandvik 24AWG 30ft",
+      "category": "Kapas & Kawat",
+      "variants": [
+        "24 AWG",
+        "26 AWG",
+        "28 AWG"
+      ],
+      "price": 40000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Kawat+Vape+Ni80+Sandvik+24AWG+30ft+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_5",
+      "name": "Prebuilt Coil Alien Fused Clapton Ni80 (Isi 2)",
+      "category": "Kapas & Kawat",
+      "variants": [
+        "0.18 Ohm",
+        "0.25 Ohm",
+        "0.30 Ohm"
+      ],
+      "price": 35000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Prebuilt+Coil+Alien+Fused+Clapton+Ni80+%28Isi+2%29+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_6",
+      "name": "Kapas Holy Fiber Organic Cotton",
+      "category": "Kapas & Kawat",
+      "variants": [
+        "1 Pack"
+      ],
+      "price": 50000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Kapas+Holy+Fiber+Organic+Cotton+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_7",
+      "name": "Kapas Cotton Bacon Prime Authentic",
+      "category": "Kapas & Kawat",
+      "variants": [
+        "10g (1 Pack)"
+      ],
+      "price": 60000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Kapas+Cotton+Bacon+Prime+Authentic+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_8",
+      "name": "Charger Baterai XTAR MC2 Dual Slot",
+      "category": "Baterai & Charger",
+      "variants": [
+        "1 Unit"
+      ],
+      "price": 90000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Charger+Baterai+XTAR+MC2+Dual+Slot+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_9",
+      "name": "Baterai VRK 18650 3000mAh 40A",
+      "category": "Baterai & Charger",
+      "variants": [
+        "1 Pcs"
+      ],
+      "price": 85000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Baterai+VRK+18650+3000mAh+40A+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_10",
+      "name": "Baterai Molicel P28A 18650 2800mAh 35A",
+      "category": "Baterai & Charger",
+      "variants": [
+        "1 Pcs"
+      ],
+      "price": 100000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Baterai+Molicel+P28A+18650+2800mAh+35A+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_11",
+      "name": "Baterai Sony VTC6 18650 3000mAh Authentic",
+      "category": "Baterai & Charger",
+      "variants": [
+        "1 Pcs"
+      ],
+      "price": 95000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Baterai+Sony+VTC6+18650+3000mAh+Authentic+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_12",
+      "name": "OCC Coil Lost Vape UB Ultra M7 0.2 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.2 Ohm (1 Pcs)"
+      ],
+      "price": 35000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=OCC+Coil+Lost+Vape+UB+Ultra+M7+0.2+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_13",
+      "name": "OCC Coil Voopoo PnP-VM1 0.3 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.3 Ohm (1 Pcs)"
+      ],
+      "price": 32000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=OCC+Coil+Voopoo+PnP-VM1+0.3+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_14",
+      "name": "Cartridge Lost Vape Ursa V2 0.8 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.8 Ohm (1 Pcs)"
+      ],
+      "price": 35000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Lost+Vape+Ursa+V2+0.8+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_15",
+      "name": "Cartridge Lost Vape Ursa V2 0.6 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.6 Ohm (1 Pcs)"
+      ],
+      "price": 35000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Lost+Vape+Ursa+V2+0.6+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_16",
+      "name": "Cartridge Voopoo Argus Top Fill 0.7 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.7 Ohm (1 Pcs)"
+      ],
+      "price": 35000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Voopoo+Argus+Top+Fill+0.7+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_17",
+      "name": "Cartridge Foom Pod X Refillable 0.8 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.8 Ohm (1 Pcs)"
+      ],
+      "price": 35000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Foom+Pod+X+Refillable+0.8+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_18",
+      "name": "Cartridge Vaporesso XROS Corex 2.0 0.8 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.8 Ohm (1 Pcs)"
+      ],
+      "price": 38000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Vaporesso+XROS+Corex+2.0+0.8+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_19",
+      "name": "Cartridge Vaporesso XROS Corex 2.0 0.6 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.6 Ohm (1 Pcs)"
+      ],
+      "price": 38000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Vaporesso+XROS+Corex+2.0+0.6+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_20",
+      "name": "Cartridge Uwell Caliburn G3 0.9 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.9 Ohm (1 Pcs)"
+      ],
+      "price": 38000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Uwell+Caliburn+G3+0.9+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_21",
+      "name": "Cartridge Uwell Caliburn G3 0.6 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.6 Ohm (1 Pcs)"
+      ],
+      "price": 38000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Uwell+Caliburn+G3+0.6+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_22",
+      "name": "Cartridge Oxva Xlim V2 0.8 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.8 Ohm (1 Pcs)"
+      ],
+      "price": 35000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Oxva+Xlim+V2+0.8+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_23",
+      "name": "Cartridge Oxva Xlim V2 0.6 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.6 Ohm (1 Pcs)"
+      ],
+      "price": 35000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Oxva+Xlim+V2+0.6+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_24",
+      "name": "Cartridge Oxva Xlim V3 Top Fill 0.8 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.8 Ohm (1 Pcs)"
+      ],
+      "price": 35000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Oxva+Xlim+V3+Top+Fill+0.8+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_25",
+      "name": "Cartridge Oxva Xlim V3 Top Fill 0.6 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.6 Ohm (1 Pcs)"
+      ],
+      "price": 35000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Oxva+Xlim+V3+Top+Fill+0.6+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_26",
+      "name": "Cartridge Oxva Xlim V3 Top Fill 0.4 Ohm",
+      "category": "Cartridge & Coil",
+      "variants": [
+        "0.4 Ohm (1 Pcs)"
+      ],
+      "price": 35000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Oxva+Xlim+V3+Top+Fill+0.4+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_27",
+      "name": "Dotmod DotAIO V2 Lite",
+      "category": "Mod & AIO",
+      "variants": [
+        "Black",
+        "Clear",
+        "Smoke",
+        "Tiffany Blue",
+        "Royal Blue"
+      ],
+      "price": 820000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Dotmod+DotAIO+V2+Lite+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_28",
+      "name": "Lost Vape Centaurus B80 AIO Kit",
+      "category": "Mod & AIO",
+      "variants": [
+        "Space Silver",
+        "Particle Gunmetal",
+        "Matte Black",
+        "Nebula Galaxies"
+      ],
+      "price": 565000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Lost+Vape+Centaurus+B80+AIO+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_29",
+      "name": "Lost Vape Centaurus M200 Box Mod",
+      "category": "Mod & AIO",
+      "variants": [
+        "Midnight Blue",
+        "Galaxy Black",
+        "Golden Knight",
+        "Pink Planet"
+      ],
+      "price": 520000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Lost+Vape+Centaurus+M200+Box+Mod+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_30",
+      "name": "TRML T200 Box Mod",
+      "category": "Mod & AIO",
+      "variants": [
+        "Black",
+        "Silver",
+        "Pink",
+        "Purple"
+      ],
+      "price": 465000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=TRML+T200+Box+Mod+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_31",
+      "name": "Hotcig R234 Pro Box Mod",
+      "category": "Mod & AIO",
+      "variants": [
+        "Black",
+        "Silver",
+        "Batik"
+      ],
+      "price": 480000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Hotcig+R234+Pro+Box+Mod+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_32",
+      "name": "Lost Vape Ursa Nano Pro 2 Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Sakura Pink",
+        "Ocean Blue",
+        "Storm Black",
+        "Gold Art"
+      ],
+      "price": 255000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Lost+Vape+Ursa+Nano+Pro+2+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_33",
+      "name": "Voopoo Argus P2 Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Matte Black",
+        "Titanium Gray",
+        "Ruby Red",
+        "Emerald Green",
+        "Crystal Pink"
+      ],
+      "price": 275000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Voopoo+Argus+P2+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_34",
+      "name": "Voopoo Argus G2 Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Astral Silver",
+        "Glow Pink",
+        "Space Gray",
+        "Aurora Purple",
+        "Iris Blue"
+      ],
+      "price": 280000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Voopoo+Argus+G2+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_35",
+      "name": "Foom Pod Y Bundling Kit",
+      "category": "Pod System",
+      "variants": [
+        "Brilliant Gold",
+        "Space Grey",
+        "Chrome Silver",
+        "Wild Purple"
+      ],
+      "price": 230000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Foom+Pod+Y+Bundling+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_36",
+      "name": "Foom Pod X Bundling Kit",
+      "category": "Pod System",
+      "variants": [
+        "Prediksi",
+        "Wild Purple",
+        "Brilliant Gold",
+        "Space Grey",
+        "Absolute Black"
+      ],
+      "price": 195000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Foom+Pod+X+Bundling+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_37",
+      "name": "Vaporesso XROS Pro Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Black",
+        "Silver",
+        "Blue",
+        "Pink",
+        "Red",
+        "Green"
+      ],
+      "price": 315000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Vaporesso+XROS+Pro+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_38",
+      "name": "Vaporesso XROS 4 Mini Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Black",
+        "Space Grey",
+        "Ice Blue",
+        "Ice Pink",
+        "Camo Silver"
+      ],
+      "price": 220000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Vaporesso+XROS+4+Mini+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_39",
+      "name": "Vaporesso XROS 4 Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Black",
+        "Silver",
+        "Blue",
+        "Pink",
+        "Lilac Purple",
+        "Sunset Neon"
+      ],
+      "price": 285000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Vaporesso+XROS+4+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_40",
+      "name": "Uwell Caliburn A3S Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Space Gray",
+        "Midnight Black",
+        "Lake Green",
+        "Iris Purple",
+        "Moonlight Silver"
+      ],
+      "price": 220000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Uwell+Caliburn+A3S+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_41",
+      "name": "Uwell Caliburn G3 Lite Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Space Gray",
+        "Basalt Gray",
+        "Chili Red",
+        "Pearl White",
+        "Pastel Pink",
+        "Ice Blue"
+      ],
+      "price": 150000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Uwell+Caliburn+G3+Lite+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_42",
+      "name": "Uwell Caliburn G3 Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Black",
+        "Silver",
+        "Gray",
+        "Red",
+        "Green",
+        "Cobalt Blue"
+      ],
+      "price": 270000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Uwell+Caliburn+G3+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_43",
+      "name": "Oxva Xlim SQ Pro Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Black Carbon",
+        "Gold Carbon",
+        "Gunmetal Wood",
+        "Gentle Blue",
+        "Pastel Pink",
+        "Mauve White"
+      ],
+      "price": 280000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Oxva+Xlim+SQ+Pro+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_44",
+      "name": "Oxva Xlim Go Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Black",
+        "Dark Grey",
+        "Light Green",
+        "Light Brown",
+        "Pink",
+        "White"
+      ],
+      "price": 155000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Oxva+Xlim+Go+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_45",
+      "name": "Oxva Xlim Pro 2 Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Black Carbon",
+        "Silver Carbon",
+        "Platinum Gray",
+        "Dream Purple",
+        "Coral Pink",
+        "Jungle Green"
+      ],
+      "price": 290000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Oxva+Xlim+Pro+2+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_46",
+      "name": "Oxva Xlim Pro Pod Kit",
+      "category": "Pod System",
+      "variants": [
+        "Black Carbon",
+        "Gleamy Pink",
+        "Gleamy Gray",
+        "Gleamy Cyan",
+        "Black Gold",
+        "Brown Leather"
+      ],
+      "price": 275000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Oxva+Xlim+Pro+Pod+Kit+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_47",
+      "name": "Liquid Bananalicious Pods Friendly 30ml",
+      "category": "Liquid Pods Friendly",
+      "variants": [
+        "15mg"
+      ],
+      "price": 105000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Bananalicious+Pods+Friendly+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_48",
+      "name": "Liquid Blondies Cheese Pods Friendly 30ml",
+      "category": "Liquid Pods Friendly",
+      "variants": [
+        "15mg"
+      ],
+      "price": 105000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Blondies+Cheese+Pods+Friendly+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_49",
+      "name": "Liquid Buaqita Anggur Pods Friendly 30ml",
+      "category": "Liquid Pods Friendly",
+      "variants": [
+        "15mg"
+      ],
+      "price": 100000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Buaqita+Anggur+Pods+Friendly+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_50",
+      "name": "Liquid Lunar Strawberry Pods Friendly 30ml",
+      "category": "Liquid Pods Friendly",
+      "variants": [
+        "15mg"
+      ],
+      "price": 100000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Lunar+Strawberry+Pods+Friendly+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_51",
+      "name": "Liquid Oat Drips V1 Pods Friendly 30ml",
+      "category": "Liquid Pods Friendly",
+      "variants": [
+        "15mg"
+      ],
+      "price": 100000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Oat+Drips+V1+Pods+Friendly+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_52",
+      "name": "Liquid Nasty Juice Cush Man Mango Salt 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "35mg",
+        "50mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Nasty+Juice+Cush+Man+Mango+Salt+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_53",
+      "name": "Liquid Wham! Strawberry Cheesecake Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 115000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Wham%21+Strawberry+Cheesecake+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_54",
+      "name": "Liquid American Fruity Strawberry Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 105000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+American+Fruity+Strawberry+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_55",
+      "name": "Liquid American Fruity Grape Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 105000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+American+Fruity+Grape+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_56",
+      "name": "Liquid Tokyo Lychee Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 120000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Tokyo+Lychee+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_57",
+      "name": "Liquid Tokyo Banana Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 120000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Tokyo+Banana+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_58",
+      "name": "Liquid Iceberg Kiwi Berry Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 110000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Iceberg+Kiwi+Berry+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_59",
+      "name": "Liquid Iceberg Mango Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 110000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Iceberg+Mango+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_60",
+      "name": "Liquid Buaqita Mangga Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 110000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Buaqita+Mangga+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_61",
+      "name": "Liquid Buaqita Anggur Merah Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 110000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Buaqita+Anggur+Merah+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_62",
+      "name": "Liquid Lunar Sweet Mango Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 115000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Lunar+Sweet+Mango+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_63",
+      "name": "Liquid Lunar Strawberry Cheesecake Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 115000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Lunar+Strawberry+Cheesecake+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901536_64",
+      "name": "Liquid Oat Drips V2 Mung Bean Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 115000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Oat+Drips+V2+Mung+Bean+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_65",
+      "name": "Liquid Oat Drips V1 Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 115000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Oat+Drips+V1+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_66",
+      "name": "Liquid Foom Fresh Cola Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 110000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Foom+Fresh+Cola+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_67",
+      "name": "Liquid Foom Chocolate Ice Cream Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 110000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Foom+Chocolate+Ice+Cream+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_68",
+      "name": "Liquid Foom Icy Berry Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 110000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Foom+Icy+Berry+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_69",
+      "name": "Liquid Foom Icy Watermelon Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 110000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Foom+Icy+Watermelon+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_70",
+      "name": "Liquid Foom Icy Mango Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 110000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Foom+Icy+Mango+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_71",
+      "name": "Liquid Foom Icy Grape Salt Nic 30ml",
+      "category": "Liquid Salt Nic",
+      "variants": [
+        "30mg"
+      ],
+      "price": 110000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Foom+Icy+Grape+Salt+Nic+30ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_72",
+      "name": "Liquid Paradewa Apel Zeus 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 140000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Paradewa+Apel+Zeus+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_73",
+      "name": "Liquid Makna V1 Blueberry Cheesecake 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 140000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Makna+V1+Blueberry+Cheesecake+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_74",
+      "name": "Liquid Muffin & Xes Strawberry Muffin 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 145000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Muffin+%26+Xes+Strawberry+Muffin+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_75",
+      "name": "Liquid Cream VIII Strawberry Poundcake 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 150000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Cream+VIII+Strawberry+Poundcake+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_76",
+      "name": "Liquid JRX Brew Kopi Susu Gula Aren 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+JRX+Brew+Kopi+Susu+Gula+Aren+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_77",
+      "name": "Liquid JRX Brew Susu Bro Strawberry 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+JRX+Brew+Susu+Bro+Strawberry+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_78",
+      "name": "Liquid Hero57 Tropical Punch 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 145000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Hero57+Tropical+Punch+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_79",
+      "name": "Liquid Hero57 Dark Luna 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 145000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Hero57+Dark+Luna+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_80",
+      "name": "Liquid King's Reserve Vanilla Custard 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 150000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+King%27s+Reserve+Vanilla+Custard+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_81",
+      "name": "Liquid Meepo Taro Milk 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Meepo+Taro+Milk+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_82",
+      "name": "Liquid Meepo Matcha Latte 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Meepo+Matcha+Latte+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_83",
+      "name": "Liquid Bananalicious Berry Caramel 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 145000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Bananalicious+Berry+Caramel+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_84",
+      "name": "Liquid Bananalicious Strawberry Banana 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 145000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Bananalicious+Strawberry+Banana+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_85",
+      "name": "Liquid Iceberg Lychee Freeze 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Iceberg+Lychee+Freeze+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_86",
+      "name": "Liquid Iceberg Blackcurrant Ice 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Iceberg+Blackcurrant+Ice+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_87",
+      "name": "Liquid Iceberg Mango Smoothie 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Iceberg+Mango+Smoothie+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_88",
+      "name": "Liquid Blondies Blueberry Jam 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 145000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Blondies+Blueberry+Jam+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_89",
+      "name": "Liquid Blondies Strawberry Cream 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 145000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Blondies+Strawberry+Cream+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_90",
+      "name": "Liquid Blondies Original Cheese Cream 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 145000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Blondies+Original+Cheese+Cream+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_91",
+      "name": "Liquid Buaqita Apel Fuji 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 130000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Buaqita+Apel+Fuji+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_92",
+      "name": "Liquid Buaqita Mangga Harum Manis 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 130000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Buaqita+Mangga+Harum+Manis+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_93",
+      "name": "Liquid Buaqita Anggur Merah 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 130000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Buaqita+Anggur+Merah+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_94",
+      "name": "Liquid Lunar Ice Cream Vanilla 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 140000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Lunar+Ice+Cream+Vanilla+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_95",
+      "name": "Liquid Lunar Sweet Mango 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 140000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Lunar+Sweet+Mango+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_96",
+      "name": "Liquid Lunar Strawberry Cheesecake 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 140000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Lunar+Strawberry+Cheesecake+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_97",
+      "name": "Liquid Oat Drips V5 Tiramisu 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Oat+Drips+V5+Tiramisu+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_98",
+      "name": "Liquid Oat Drips V4 Strawberry 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Oat+Drips+V4+Strawberry+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_99",
+      "name": "Liquid Oat Drips V3 Banana 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Oat+Drips+V3+Banana+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_100",
+      "name": "Liquid Oat Drips V2 Mung Bean 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Oat+Drips+V2+Mung+Bean+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    },
+    {
+      "id": "imp_1797340901537_101",
+      "name": "Liquid Oat Drips V1 Original 60ml",
+      "category": "Liquid Freebase",
+      "variants": [
+        "3mg",
+        "6mg"
+      ],
+      "price": 135000,
+      "imageUrl": "https://tse2.mm.bing.net/th?q=Liquid+Oat+Drips+V1+Original+60ml+vape&w=500&h=500&c=7&rs=1&p=0",
+      "isBestSeller": false
+    }
+  ],
   "ordersHistory": []
 }
