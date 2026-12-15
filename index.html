@@ -285,8 +285,8 @@
   <div id="toastBanner" style="position: fixed; top: 14px; right: 12px; z-index: 9999; max-width: min(370px, calc(100vw - 24px));" class="app-card p-3 border-2 border-[var(--border-strong)] shadow-xl hidden">
     <div class="flex items-start justify-between gap-2">
       <div class="min-w-0">
-        <div id="toastTitle" class="text-[11px] font-black text-emerald-600">✅ QRIS Berhasil Dibaca</div>
-        <div id="toastMessage" class="text-xs font-bold mt-0.5 leading-snug break-words">Kode QRIS (Toko Sembako AL-HAJJ) otomatis terisi &amp; siap menjadi QRIS Dinamis.</div>
+        <div id="toastTitle" class="text-[11px] font-black text-rose-600">⚠️ Gagal Ambil GPS</div>
+        <div id="toastMessage" class="text-xs font-bold mt-0.5 leading-snug break-words">Izinkan lokasi pada browser terlebih dahulu.</div>
       </div>
       <button type="button" onclick="hideToast()" class="text-xs font-extrabold text-[var(--text-muted)] px-1 cursor-pointer">✕</button>
     </div>
@@ -2103,7 +2103,7 @@
           </div>
           <div>
             <label class="block font-bold mb-1">GitHub Personal Access Token (PAT - Scope: repo) *</label>
-            <input id="cfgGhToken" type="password" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx atau github_pat_xxxx" class="w-full app-input px-3 py-2 font-mono-code">
+            <input id="cfgGhToken" type="password" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx atau github_pat_xxxx" class="w-full app-input px-3 py-2 font-mono-code" aria-autocomplete="list">
           </div>
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
             <button type="button" onclick="pushFullAppToGithub(true)" class="px-3 py-1.5 rounded-xl btn-accent text-[11px] font-black cursor-pointer">
@@ -4457,13 +4457,13 @@
       <div id="rightTabPayment" class="hidden lg:block lg:col-span-5 space-y-3.5 lg:sticky lg:top-16 lg:max-h-[calc(100vh-80px)] lg:overflow-y-auto thin-scroll pr-0.5">
 
         <div class="app-card p-2 grid grid-cols-3 gap-1.5 text-[11px] font-black">
-          <button type="button" id="rightSubBtnCheckout" onclick="switchRightPanelSubTab('checkout')" class="py-2 px-2 rounded-xl btn-accent flex items-center justify-center gap-1 cursor-pointer">
+          <button type="button" id="rightSubBtnCheckout" onclick="switchRightPanelSubTab('checkout')" class="py-2 px-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer btn-accent">
             <span>💬</span><span>Checkout WA</span>
           </button>
           <button type="button" id="rightSubBtnInfo" onclick="switchRightPanelSubTab('info')" class="py-2 px-2 rounded-xl app-elevated flex items-center justify-center gap-1 cursor-pointer">
             <span>📍</span><span>Lokasi &amp; Info</span>
           </button>
-          <button type="button" id="rightSubBtnOrders" onclick="switchRightPanelSubTab('orders')" class="py-2 px-2 rounded-xl app-elevated flex items-center justify-center gap-1 cursor-pointer relative">
+          <button type="button" id="rightSubBtnOrders" onclick="switchRightPanelSubTab('orders')" class="py-2 px-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer relative app-elevated">
             <span>📦</span><span>Orderku</span>
             <span id="rightOrdersCountPill" class="px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[9px] font-mono-code">2</span>
           </button>
@@ -4638,7 +4638,7 @@
         </section>
 
         <!-- PANEL 2: LOKASI GPS STORE, JAM BUKA & CATATAN -->
-        <section id="rightStoreInfoSection" class="app-card p-4 space-y-3">
+        <section id="rightStoreInfoSection" class="app-card p-4 space-y-3 hidden">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-black text-accent">📍 Info &amp; Kontak Store</h3>
             <span id="storeHoursSummaryText" class="px-2 py-0.5 rounded-full bg-accent-soft text-accent font-mono-code text-[10px]">⏰ Open 10:00 – 23:00</span>
@@ -4654,7 +4654,7 @@
               <span id="storeGpsCoordText" class="font-mono-code text-[var(--text-muted)]">📍 Titik GPS Store aktif</span>
             </div>
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <a id="storeGpsLinkBtn" href="https://maps.app.goo.gl/3iQy5L3wJzgEr6LM8" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-[var(--bg-surface)] text-xs font-extrabold text-[var(--text-primary)] flex items-center justify-center gap-1.5 border border-[var(--border-strong)]">
+              <a id="storeGpsLinkBtn" href="https://maps.app.goo.gl/dGrhaixbUYZRbsnT9" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-[var(--bg-surface)] text-xs font-extrabold text-[var(--text-primary)] flex items-center justify-center gap-1.5 border border-[var(--border-strong)]">
                 <span>🗺️</span><span>Maps Store</span>
               </a>
               <a id="storeDirectWaBtn" href="https://wa.me/6285111421878?text=Halo%20admin%20VAPING_BANJARMASIN%2C%20mau%20tanya%20produk%20vape..." target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm">
@@ -4673,7 +4673,7 @@
         </section>
 
         <!-- PANEL 3: RIWAYAT PESANAN WA SAYA -->
-        <section id="myOrdersSection" class="hidden app-card p-4 space-y-3 border-2 border-[var(--border-strong)]">
+        <section id="myOrdersSection" class="app-card p-4 space-y-3 border-2 border-[var(--border-strong)] hidden">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="flex items-center gap-1.5">
@@ -4771,7 +4771,7 @@
   "storeAddress": "Banjarmasin, Kalimantan Selatan",
   "storeWaNumber": "085111421878",
   "storeNote": "Khusus 18+! Ketuk foto liquid, device, atau cartridge di tab kiri untuk masuk ke keranjang order.",
-  "storeGpsUrl": "https://maps.app.goo.gl/3iQy5L3wJzgEr6LM8",
+  "storeGpsUrl": "https://maps.app.goo.gl/dGrhaixbUYZRbsnT9",
   "openTime": "10:00",
   "closeTime": "23:00",
   "storeOpenMode": "auto",
