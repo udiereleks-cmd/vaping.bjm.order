@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T00:14:21.382Z",
+  "updatedAt": "2026-12-15T09:49:01.229Z",
   "storeConfig": {
     "storeName": "vaping.banjarmasin",
     "storeTagline": "Katalog Liquid, Device, Pod & Order Langsung WhatsApp",
@@ -824,5 +824,46 @@
       "isBestSeller": false
     }
   ],
-  "ordersHistory": []
+  "ordersHistory": [
+    {
+      "id": "VBJ-141212",
+      "createdAt": "2026-12-15T09:49:01.213Z",
+      "customerName": "Yyyyy",
+      "customerPhone": "085332255333",
+      "address": "Pickup di Store vaping.banjarmasin",
+      "gpsLink": "",
+      "paymentMethod": "COD / Bayar di Store",
+      "items": [
+        {
+          "id": "VAPE-MXMRP1ND-HT",
+          "name": "Lanyard Vape Oxva Xlim Original",
+          "price": 25000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-T7",
+          "name": "Pinset Keramik Vape Tweezer",
+          "price": 30000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-1O",
+          "name": "Prebuilt Coil Alien Fused Clapton Ni80 (Isi 2)",
+          "price": 35000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-V3",
+          "name": "Kawat Vape Ni80 Sandvik 24AWG 30ft",
+          "price": 40000,
+          "qty": 1
+        }
+      ],
+      "total": 130000,
+      "hasPaymentProof": false,
+      "paymentProofName": "",
+      "paymentProofUrl": "",
+      "paymentProofPreview": ""
+    }
+  ]
 }
