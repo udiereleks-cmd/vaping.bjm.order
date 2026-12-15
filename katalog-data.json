@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T11:54:54.393Z",
+  "updatedAt": "2026-12-15T12:03:51.618Z",
   "storeConfig": {
     "storeName": "VAPING.BANJARMASIN",
     "storeTagline": "Katalog Liquid, Device, Pod & Order Langsung WhatsApp",
@@ -829,5 +829,224 @@
       "isBestSeller": false
     }
   ],
-  "ordersHistory": []
+  "ordersHistory": [
+    {
+      "txId": "VBJ-20261215-6882",
+      "createdAt": "2026-12-15T12:03:51.615Z",
+      "createdAtText": "15 Des 2026, 20.03 WITA",
+      "customerName": "rusdi",
+      "customerWa": "085332255333",
+      "addressNote": "Pickup di Store vaping.banjarmasin",
+      "gpsLink": "",
+      "paymentMethod": "COD / Bayar di Store",
+      "hasProof": false,
+      "proofFileName": "",
+      "proofPreview": "",
+      "items": [
+        {
+          "id": "VAPE-MXMRP1ND-LX",
+          "name": "Kapas Holy Fiber Organic Cotton",
+          "category": "Kapas & Kawat",
+          "price": 50000,
+          "imageUrl": "https://tse2.mm.bing.net/th?q=Kapas+Holy+Fiber+Organic+Cotton+vape&w=500&h=500&c=7&rs=1&p=0",
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-1O",
+          "name": "Prebuilt Coil Alien Fused Clapton Ni80 (Isi 2)",
+          "category": "Kapas & Kawat",
+          "price": 35000,
+          "imageUrl": "https://tse2.mm.bing.net/th?q=Prebuilt+Coil+Alien+Fused+Clapton+Ni80+%28Isi+2%29+vape&w=500&h=500&c=7&rs=1&p=0",
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-5L",
+          "name": "Kapas Cotton Bacon Prime Authentic",
+          "category": "Kapas & Kawat",
+          "price": 60000,
+          "imageUrl": "https://tse2.mm.bing.net/th?q=Kapas+Cotton+Bacon+Prime+Authentic+vape&w=500&h=500&c=7&rs=1&p=0",
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-6M",
+          "name": "Baterai Molicel P28A 18650 2800mAh 35A",
+          "category": "Baterai & Charger",
+          "price": 100000,
+          "imageUrl": "https://tse2.mm.bing.net/th?q=Baterai+Molicel+P28A+18650+2800mAh+35A+vape&w=500&h=500&c=7&rs=1&p=0",
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-2M",
+          "name": "Baterai VRK 18650 3000mAh 40A",
+          "category": "Baterai & Charger",
+          "price": 85000,
+          "imageUrl": "https://tse2.mm.bing.net/th?q=Baterai+VRK+18650+3000mAh+40A+vape&w=500&h=500&c=7&rs=1&p=0",
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-04",
+          "name": "Charger Baterai XTAR MC2 Dual Slot",
+          "category": "Baterai & Charger",
+          "price": 90000,
+          "imageUrl": "https://tse2.mm.bing.net/th?q=Charger+Baterai+XTAR+MC2+Dual+Slot+vape&w=500&h=500&c=7&rs=1&p=0",
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-UF",
+          "name": "Baterai Sony VTC6 18650 3000mAh Authentic",
+          "category": "Baterai & Charger",
+          "price": 95000,
+          "imageUrl": "https://tse2.mm.bing.net/th?q=Baterai+Sony+VTC6+18650+3000mAh+Authentic+vape&w=500&h=500&c=7&rs=1&p=0",
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-HH",
+          "name": "OCC Coil Lost Vape UB Ultra M7 0.2 Ohm",
+          "category": "Cartridge & Coil",
+          "price": 35000,
+          "imageUrl": "https://tse2.mm.bing.net/th?q=OCC+Coil+Lost+Vape+UB+Ultra+M7+0.2+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-CL",
+          "name": "OCC Coil Voopoo PnP-VM1 0.3 Ohm",
+          "category": "Cartridge & Coil",
+          "price": 32000,
+          "imageUrl": "https://tse2.mm.bing.net/th?q=OCC+Coil+Voopoo+PnP-VM1+0.3+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-N6",
+          "name": "Cartridge Lost Vape Ursa V2 0.6 Ohm",
+          "category": "Cartridge & Coil",
+          "price": 35000,
+          "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Lost+Vape+Ursa+V2+0.6+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-J1",
+          "name": "Cartridge Voopoo Argus Top Fill 0.7 Ohm",
+          "category": "Cartridge & Coil",
+          "price": 35000,
+          "imageUrl": "https://tse2.mm.bing.net/th?q=Cartridge+Voopoo+Argus+Top+Fill+0.7+Ohm+vape&w=500&h=500&c=7&rs=1&p=0",
+          "qty": 1
+        }
+      ],
+      "total": 652000
+    },
+    {
+      "id": "VBJ-821386",
+      "createdAt": "2026-12-15T10:00:24.079Z",
+      "customerName": "utau",
+      "customerPhone": "08511421878",
+      "address": "Pickup di Store vaping.banjarmasin",
+      "gpsLink": "",
+      "paymentMethod": "QRIS Dinamis",
+      "items": [
+        {
+          "id": "VAPE-MXMRP1ND-2M",
+          "name": "Baterai VRK 18650 3000mAh 40A",
+          "price": 85000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-1O",
+          "name": "Prebuilt Coil Alien Fused Clapton Ni80 (Isi 2)",
+          "price": 35000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-5L",
+          "name": "Kapas Cotton Bacon Prime Authentic",
+          "price": 60000,
+          "qty": 1
+        }
+      ],
+      "total": 180000,
+      "hasPaymentProof": true,
+      "paymentProofName": "WhatsApp Image 2026-12-10 at 21.31.59.jpeg",
+      "paymentProofUrl": "https://raw.githubusercontent.com/udiereleks-cmd/vaping.bjm.order/main/bukti-bayar/VBJ-821386.jpg",
+      "paymentProofPreview": ""
+    },
+    {
+      "id": "VBJ-141212",
+      "createdAt": "2026-12-15T09:49:01.213Z",
+      "customerName": "Yyyyy",
+      "customerPhone": "085332255333",
+      "address": "Pickup di Store vaping.banjarmasin",
+      "gpsLink": "",
+      "paymentMethod": "COD / Bayar di Store",
+      "items": [
+        {
+          "id": "VAPE-MXMRP1ND-HT",
+          "name": "Lanyard Vape Oxva Xlim Original",
+          "price": 25000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-T7",
+          "name": "Pinset Keramik Vape Tweezer",
+          "price": 30000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-1O",
+          "name": "Prebuilt Coil Alien Fused Clapton Ni80 (Isi 2)",
+          "price": 35000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-V3",
+          "name": "Kawat Vape Ni80 Sandvik 24AWG 30ft",
+          "price": 40000,
+          "qty": 1
+        }
+      ],
+      "total": 130000,
+      "hasPaymentProof": false,
+      "paymentProofName": "",
+      "paymentProofUrl": "",
+      "paymentProofPreview": ""
+    },
+    {
+      "id": "VBJ-880535",
+      "createdAt": "2026-12-14T23:11:20.535Z",
+      "customerName": "fdd",
+      "customerPhone": "dfd",
+      "address": "Pickup di Store vaping.banjarmasin",
+      "gpsLink": "",
+      "paymentMethod": "QRIS Dinamis",
+      "items": [
+        {
+          "id": "VAPE-MXMRP1ND-V3",
+          "name": "Kawat Vape Ni80 Sandvik 24AWG 30ft",
+          "price": 40000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-LX",
+          "name": "Kapas Holy Fiber Organic Cotton",
+          "price": 50000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-5L",
+          "name": "Kapas Cotton Bacon Prime Authentic",
+          "price": 60000,
+          "qty": 1
+        },
+        {
+          "id": "VAPE-MXMRP1ND-HT",
+          "name": "Lanyard Vape Oxva Xlim Original",
+          "price": 25000,
+          "qty": 1
+        }
+      ],
+      "total": 175000,
+      "hasPaymentProof": false,
+      "paymentProofName": "",
+      "paymentProofUrl": "",
+      "paymentProofPreview": ""
+    }
+  ]
 }
