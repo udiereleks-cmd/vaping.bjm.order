@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T22:19:31.295Z",
+  "updatedAt": "2026-12-16T05:37:05.710Z",
   "storeConfig": {
     "storeName": "vaping.banjarmasin",
     "storeTagline": "Katalog Liquid, Device, Pod & Order Langsung WhatsApp",
@@ -7,7 +7,7 @@
     "storeWaNumber": "085750222212",
     "storeNote": "Khusus 18+! Ketuk foto liquid, device, atau cartridge di tab kiri untuk pilih varian & masuk keranjang order.",
     "storeGpsUrl": "https://maps.app.goo.gl/dGrhaixbUYZRbsnT9",
-    "showProductPrices": true,
+    "showProductPrices": false,
     "bankName": "",
     "bankAccount": "",
     "bankHolder": "",
