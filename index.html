@@ -262,7 +262,7 @@
           <span>👋</span><span class="hidden sm:inline">Cara Order</span>
         </button>
         <span id="storeOpenStatusBadge" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700">🟢 Open (10:00–23:00)</span>
-        <button type="button" id="githubSyncStatusBadge" onclick="openAdminGate(event)" class="hidden md:inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700 cursor-pointer">⏳ Menyimpan ke GitHub...</button>
+        <button type="button" id="githubSyncStatusBadge" onclick="openAdminGate(event)" class="hidden md:inline-block px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-700 cursor-pointer">✅ Tersinkron GitHub</button>
         <button id="adminLockBtn" type="button" onclick="openAdminGate(event)" aria-label="Pengaturan Admin Store" class="w-9 h-9 rounded-xl app-elevated flex items-center justify-center text-sm font-extrabold cursor-pointer relative z-50 shrink-0" title="Pengaturan Produk, Varian, Harga, History WA, Backup HP, QRIS &amp; GitHub">
           🔒
         </button>
@@ -282,7 +282,7 @@
   </header>
 
   <!-- MESSAGE BOX / TOAST NON-BLOCKING -->
-  <div id="toastBanner" style="position: fixed; top: 14px; right: 12px; z-index: 9999; max-width: min(370px, calc(100vw - 24px));" class="app-card p-3 border-2 border-[var(--border-strong)] shadow-xl">
+  <div id="toastBanner" style="position: fixed; top: 14px; right: 12px; z-index: 9999; max-width: min(370px, calc(100vw - 24px));" class="app-card p-3 border-2 border-[var(--border-strong)] shadow-xl hidden">
     <div class="flex items-start justify-between gap-2">
       <div class="min-w-0">
         <div id="toastTitle" class="text-[11px] font-black text-emerald-600">🗑️ Produk Dihapus</div>
